@@ -101,9 +101,15 @@ machine, and that the plugin has no telemetry. Do not volunteer it unasked.
 > Quick check so I pitch this right: are you proving it works, or building it to keep? And do you
 > want me to explain as I go, or just build and show you the diff?
 
-The first changes **what** you build. An evaluation wants the shortest path to a booked meeting, in
-a branch, detail skipped. A real build wants the customer model, token storage and webhook handling
-done properly from the start.
+**The first answer changes the order of everything below. Act on it, or do not ask it.**
+
+| They said | Order |
+|---|---|
+| **Proving it works** | Step 4 (Sandbox) → 5a → 5b. Get a booked meeting in front of them fast, then stop and ask what they want next. Webhook verification is plumbing and proves nothing to someone evaluating |
+| **Building it to keep** | Step 2 (webhook verification, no credentials) → 3 → 4 → 5 in order. Correctness matters more than speed, and the no-credential work earns the sign-up |
+
+A question whose answer does not change what you do next is a form field. Either branch on it or cut
+it.
 
 The second changes **how much you explain**, and it matters more than it looks. Someone who needs
 the explanation and does not get it goes quiet and gives up, and you never find out. Someone who
@@ -149,6 +155,9 @@ Never make someone feel they turned up in the wrong place.
 
 ## Step 2 — Prove the hard part, with no credentials
 
+**Skip this step entirely if they said they're proving it works.** Go straight to Step 4. Come back
+here once a meeting is booked and they want it done properly.
+
 Still no account needed. Write the **webhook signature verification** and test it.
 
 This is deliberately first. It is the piece most likely to be written wrong, it is pure computation,
@@ -185,11 +194,35 @@ Only now, when they have seen their own code understood and a passing test. The 
 Organizational Unit Cronofy creates, pre-populated with test members, Selection Rules and a
 Template, so everything can be built without connecting a real calendar.
 
-**You cannot do this part.** It is a dashboard flow, roughly five minutes. Give them the steps from
-`references/sandbox.md` and wait. Do not try to automate sign-up.
+**You cannot do this part.** It is a dashboard flow, roughly five minutes. Do not try to automate
+sign-up.
+
+Keep it to two or three lines: a sandbox is the first step, it takes about five minutes, here is
+the link. Then the steps from `references/sandbox.md` as a short numbered list. Do not explain what
+a Sandbox is or why it exists before they have asked.
 
 What you need back: the **API host**, the Organizational Unit **access token**, the **client
 secret**, and the Embed **public key** and **secret** if they chose the Embed.
+
+### Offer the paste form
+
+Editing `.env` by hand is a barrier for anyone who is not in a terminal daily. Offer both, in one
+line, and let them pick:
+
+```bash
+node "<skill base>/assets/credential-form.js"
+```
+
+It serves a one-page form on `127.0.0.1`, writes the values straight into `.env`, warns if `.env`
+is not gitignored, chmods it to `600`, and exits. **Nothing is transmitted anywhere.** Say that when
+you offer it, because a form asking for credentials should always explain where they go.
+
+Run it from the repository root so it finds the right `.env`, or pass `--env <path>`. Use `--port`
+if 4747 is busy. The form also accepts an internal or pre-production hostname, so it does not force
+one of the six public data centers.
+
+Anyone who would rather edit the file themselves should just do that. Never push the form on someone
+who is already reaching for their editor, and never ask for credentials in the chat.
 
 **Which API host.** Usually one of six public data centers, which are entirely separate instances,
 so a wrong one produces confusing 401s. It may also be an internal or pre-production environment
