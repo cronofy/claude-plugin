@@ -3,7 +3,7 @@
   "owner": { "name": "Cronofy", "email": "support@cronofy.com" },
   "metadata": {
     "description": "Cronofy's official Claude Code plugins",
-    "version": "0.8.0"
+    "version": "0.8.1"
   },
   "plugins": [
     {

@@ -29,6 +29,10 @@ Request for a recipient".
 
 ## Applicant tracking
 
+Taken from *How this maps to your product* in
+<https://docs.cronofy.com/developers/getting-started/>. Checked against it on 2026-11-30. If this
+table and that page ever disagree, the page wins.
+
 | Cronofy | Theirs |
 |---|---|
 | Organizational Unit | The hiring company, or one of its business units |
@@ -51,29 +55,16 @@ Request for a recipient".
 | Scheduling Request | A meeting between colleagues |
 | Recipient | The employee being met |
 
-## CRM and sales platforms
+## Any other kind of product
 
-| Cronofy | Theirs |
-|---|---|
-| Organizational Unit | The company selling through the product, or one of its sales teams |
-| Members | Sales reps, account executives, customer success managers |
-| Accounts | Each rep's connected calendars |
-| Selection Rules | Sales teams and territories, sharing meetings between reps |
-| Templates | Discovery call, demo |
-| Scheduling Request | A sales or customer meeting |
-| Recipient | The prospect or customer contact |
+**The guide owns this mapping.** <https://docs.cronofy.com/developers/getting-started/> carries the
+same table for CRM and sales platforms and for healthtech, alongside the two above, and each page of
+the guide then says where a request belongs in that kind of product.
 
-## Healthtech
-
-| Cronofy | Theirs |
-|---|---|
-| Organizational Unit | A clinic, practice, or provider group |
-| Members | Clinicians and practitioners |
-| Accounts | Each clinician's connected calendars |
-| Selection Rules | Care teams, and the practitioners for a specialty |
-| Templates | Appointment types — initial consultation, follow-up |
-| Scheduling Request | An appointment |
-| Recipient | The patient |
+The two tables above are here because ATS and HCM are the products this is written for, and because
+a reference that needs a fetch is no use when the fetch fails. Everything else goes to the guide.
+**Do not copy the other verticals back into this file.** Two copies of the same mapping is how they
+come to disagree.
 
 ---
 
