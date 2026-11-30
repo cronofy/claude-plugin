@@ -1,0 +1,16 @@
+{
+  "name": "cronofy",
+  "owner": { "name": "Cronofy", "email": "support@cronofy.com" },
+  "metadata": {
+    "description": "Cronofy's official Claude Code plugins",
+    "version": "0.3.0"
+  },
+  "plugins": [
+    {
+      "name": "cronofy-setup",
+      "source": "./",
+      "description": "Add Cronofy scheduling to your application, built and verified in your own codebase.",
+      "category": "integration"
+    }
+  ]
+}
