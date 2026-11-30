@@ -367,14 +367,13 @@ give you rather than one you inferred. For runs where nobody needs to receive an
 dropped.
 
 **Keep `scheduling_request_id` from the response.** It is the handle on everything that happens to
-this request afterwards. These references carry no endpoint for reading a request back, so do not
-guess one – but without the id you cannot ask about this booking later even when you find the right
-call, and neither can their application. Hold it in the conversation, and say that their code will
+this request afterwards. `POST /v1/scheduling_requests/query` reads it back by that id (see
+`references/managed-scheduling-api.md`). Hold it in the conversation, and say that their code will
 need to store it against their own record for the same reason.
 
-**Then wait.** Booking is theirs to do, and the next step depends on it having happened. Do not
-move on to Step 4 while the link is still unopened, and do not assume it was used because time has
-passed.
+**Then wait, and check rather than assume.** Booking is theirs to do, and the next step depends on
+it having happened. When they say they have booked, query the request: `slot_selection` reads
+`pending` until a time has been chosen. Do not move on to Step 4 on an assumption.
 
 ## Step 4 – Now ask what they want
 
@@ -511,10 +510,11 @@ path it returns `200` and is silently ignored.
 Guide: <https://docs.cronofy.com/developers/getting-started/first-embed-request/>
 
 **5d. Build your own booking page.** The times appear in their application instead of on Cronofy's
-page. Render `integration_operations.simple_available_slots_url` with UI Elements rather than a
-hand-built picker. A plain `GET` on that URL returned `404` on a live environment (2026-11-30), with
-and without the access token, so it is not a fetch-and-parse endpoint – follow the guide rather than
-improvising around it.
+page, or in a chat. Call `integration_operations.simple_available_slots_url` with **`POST`** and the
+same access token, then `POST` the chosen `start` to the `simple_select_slot_url` it returns. A `GET`
+returns `404`, which looks like the endpoint not existing. Use the URLs exactly as Cronofy returns
+them, never built by hand, and render the times with UI Elements rather than a hand-built picker.
+Detail, results and the slot-gone case: `references/managed-scheduling-api.md`.
 
 Guide: <https://docs.cronofy.com/developers/getting-started/headless-selection/>
 

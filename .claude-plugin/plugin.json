@@ -1,6 +1,6 @@
 {
   "name": "cronofy-setup",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "Cronofy's getting-started guide as a conversation. Reads your repo, gets you to a real booked meeting against a live Sandbox, then takes whichever of the guide's next steps you pick.",
   "author": { "name": "Cronofy", "email": "support@cronofy.com" },
   "homepage": "https://docs.cronofy.com/developers/getting-started/",

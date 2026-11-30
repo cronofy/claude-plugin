@@ -81,7 +81,9 @@ Things the docs don't say, or that only showed up by running it.
 |---|---|
 | `correlation_id` is an Embed attribute. Sent on an API-created Scheduling Request, it's accepted and has no effect, so store `scheduling_request_id` instead | `managed-scheduling-api.md`, Step 5c |
 | `event.duration` and `buffer` are echoed back on create. `minimum_notice` and `event.location` were not, with the shapes sent | `managed-scheduling-api.md`, Step 5b |
-| `simple_available_slots_url` isn't a fetch-and-parse endpoint (a plain `GET` returns `404`, with or without a token). Render it through UI Elements | Step 5d |
+| `simple_available_slots_url` takes `POST`. A `GET` returns `404`, which looks like the endpoint not existing. An earlier version of this file got that wrong | Step 5d, `managed-scheduling-api.md` |
+| `POST /v1/scheduling_requests/query` reads a request back by id. `slot_selection` reads `pending` before anyone has booked | Step 3b |
+| `/v1/userinfo` accepts an Organizational Unit token and returns `cronofy.type: organizational_unit` | Not used yet |
 | Organizational Unit tokens last 3600 seconds. An expired one returns `401` with `Token Expired - you must refresh your token`, which also confirms the host is right | `sandbox.md`, Step 3a |
 | No SDK covers managed scheduling | `libraries-and-components.md` |
 | The sign-up form asks for a data center, so later dashboard links depend on that choice | Step 1 |
@@ -98,8 +100,6 @@ Things the docs don't say, or that only showed up by running it.
 - **Review `libraries-and-components.md`** for the same duplication.
 - **Ship the webhook verifier as an asset**, like the credential form, so it's the same tested code
   every time instead of being rewritten per session.
-- **Find a read endpoint for a Scheduling Request**, so the plugin can check whether a booking
-  happened instead of asking.
 - **Rehearse Step 5 end to end.** Steps 1 to 4 have been rehearsed. Of the Step 5 pieces, only
   webhook verification has been built and run.
 - **Get updates to people who already installed.** Installing again serves a cached copy, so for now

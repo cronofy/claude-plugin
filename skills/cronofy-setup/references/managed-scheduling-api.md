@@ -206,10 +206,37 @@ it specifies, or route the request to a Template instead.
 Defaults that should hold for every booking belong in Templates and Selection Rules, not in
 parameters repeated on each request.
 
-`integration_operations.simple_available_slots_url` returned `404` to a plain `GET`, with and
-without the access token, body empty. It is not a fetch-and-parse endpoint. Render it through UI
-Elements, following
-<https://docs.cronofy.com/developers/getting-started/headless-selection/>.
+### Listing times and booking without Cronofy's page
+
+**Call `integration_operations.simple_available_slots_url` with `POST`**, the same access token and
+no body. A `GET` returns `404` with an empty body, which looks exactly like the endpoint not
+existing. Verified on 2026-11-30: `GET` 404, `POST` 200 with 76 `available_slots`, five
+`suggested_slots` and a `simple_select_slot_url`.
+
+To book, `POST` `{ "start": "<chosen start>" }` to `simple_select_slot_url`. `accepted` means Cronofy
+has taken the booking and sends the same `scheduling_request_time_chosen` webhook its own booking
+page would. `not_possible` with `slot_unavailable` comes back with a fresh list and a new select URL.
+
+**Use every one of these URLs exactly as returned.** Never build them or rely on their format, which
+the guide says can change. Times are UTC, so convert them before showing anyone. The slots URL only
+appears when a time is all the request needs.
+
+Guide: <https://docs.cronofy.com/developers/getting-started/headless-selection/>
+
+### Reading a request back
+
+```http
+POST /v1/scheduling_requests/query HTTP/1.1
+Host: {data_center_url}
+Authorization: Bearer {ACCESS_TOKEN}
+Content-Type: application/json; charset=utf-8
+
+{ "scheduling_request_ids": ["{SCHEDULING_REQUEST_ID}"] }
+```
+
+Returns `scheduling_requests[]`, each wrapping a `scheduling_request` with the same fields as the
+create response, including `slot_selection`, which reads `pending` before anyone has booked
+(verified 2026-11-30). It also returns `integration_operations` for a request created elsewhere.
 
 ### What comes back
 
