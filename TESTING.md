@@ -55,11 +55,11 @@ Then type:
 set up Cronofy
 ```
 
-Follow it from there. Before you have a meeting booked it should only ask you one thing: how far
-you've already got with Cronofy. It should work out your data center and email address by itself.
-The one exception is a Sandbox on an internal Cronofy environment, where it will ask for the
-hostname. Otherwise, if it asks you for either, or to choose between options before the booking,
-tell us.
+Follow it from there. Before you have a meeting booked it should ask how far you've already got
+with Cronofy, and check the email address it's about to send a test invite to. It shouldn't make you
+type that address, or ask which data center you're on. The one exception is a Sandbox on an
+internal Cronofy environment, where it will ask for the hostname. If it asks for anything else, or
+makes you choose between options before the booking, tell us.
 
 ---
 

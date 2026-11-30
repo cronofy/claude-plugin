@@ -386,11 +386,16 @@ and be wrong, or be working from a token that has since expired. Run the check a
 **3b. Create a Scheduling Request.** One request, a Sandbox member as host, their own email as
 recipient.
 
-**Use the email you already have. Do not ask for it.** Claude Code usually knows the signed-in
-user's email. If it does not, use `git config user.email` from their repository, and ask only if
-neither exists. Say where the invite is going in the same message that sends it, so a wrong address
-costs them one reply rather than a question up front. Never take an address from anywhere else: not
-a git log, not someone else's commits, not the code.
+**Use the email you already have, and confirm it before sending.** Claude Code usually knows the
+signed-in user's email. If it does not, use `git config user.email` from their repository, and ask
+them to type one only if neither exists. Then, before creating the request, show the address and
+ask for a yes:
+
+> I'll send the test invite to jane@acme.com. OK, or should it go somewhere else?
+
+A real invite sent to the wrong inbox cannot be recalled, so this is the one confirmation worth a
+round trip. Make it a yes or no, not a request to type the address. Never take an address from
+anywhere else: not a git log, not someone else's commits, not the code.
 
 Creating a request also **sends Cronofy's own email** with a link to its booking page. Say so in one
 clause, because they are about to book in the conversation instead and a second email asking them

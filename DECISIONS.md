@@ -38,9 +38,9 @@ history has the detail behind each one.
 - **It names their project only where that's load-bearing.** Otherwise it uses their domain words,
   such as interview and candidate.
 - **It never asks whether someone is technical.** It reads that from how they behave.
-- **It uses the email it already has.** Claude Code usually knows the signed-in user's address, and
-  `git config user.email` is the fallback. It says where the invite is going as it sends it, so a
-  wrong address costs one reply instead of a question everyone has to answer.
+- **It confirms the email it already has before sending.** Claude Code usually knows the signed-in
+  user's address, and `git config user.email` is the fallback, so nobody types it. It shows the
+  address and waits for a yes, because a real invite sent to the wrong inbox can't be recalled.
 
 ## Credentials
 
