@@ -279,25 +279,32 @@ CRONOFY_CLIENT_SECRET=
 The Sandbox is an Organizational Unit Cronofy creates, pre-populated with test members, Selection
 Rules and a Template. Say that only if they ask what it is.
 
-### Offer the paste form
+### Start the paste form
 
-Editing `.env` by hand is a barrier for anyone who is not in a terminal daily. Offer both, in one
-line, and let them pick:
+**Run it yourself. Do not hand them the command.** Starting a local process is something you can do
+and they should not have to, and a command to copy is one more step between them and a booked
+meeting. This is the moment to start it, as soon as you have asked for the credentials.
+
+Start it in the background, from the repository root so that it finds the right `.env`:
 
 ```bash
 node "<skill base>/assets/credential-form.js"
 ```
 
-It serves a one-page form on `127.0.0.1`, writes the values straight into `.env`, warns if `.env`
-is not gitignored, chmods it to `600`, and exits. **Nothing is transmitted anywhere.** Say that when
-you offer it, because a form asking for credentials should always explain where they go.
+It prints a `127.0.0.1` URL. **Give them that link and stop talking.** It serves a one-page form,
+writes the values straight into `.env`, warns if `.env` is not gitignored, chmods it to `600`, and
+exits on its own once submitted — which is also how you know they have finished.
 
-Run it from the repository root so it finds the right `.env`, or pass `--env <path>`. Use `--port`
-if 4747 is busy. The form also accepts an internal or pre-production hostname, so it does not force
-one of the six public data centers.
+**Say where the values go, in the same breath as the link.** Local only, written to their own
+`.env`, nothing transmitted anywhere. A form asking for credentials that does not say this is one
+most people are right to be wary of.
 
-Anyone who would rather edit the file themselves should just do that. Never push the form on someone
-who is already reaching for their editor, and never ask for credentials in the chat.
+It takes `--env <path>` if the file is somewhere else, and `--port` if 4747 is busy. It accepts an
+internal or pre-production hostname, so it does not force one of the six public data centers.
+
+**Mention the alternative in one clause, not as a choice to weigh.** "Or edit `.env` yourself if
+you'd rather" is enough. Anyone already reaching for their editor will close the tab, and everyone
+else has a link to click instead of a decision to make. Never ask for credentials in the chat.
 
 **Which API host.** Usually one of six public data centers, which are entirely separate instances,
 so a wrong one produces confusing 401s. It may also be an internal or pre-production environment
