@@ -443,22 +443,46 @@ is the same call their own product would make. Say so in Step 4, so the guide st
 They have a booked meeting. This is the first point where a question earns its place, because it is
 the first point where they can answer from something they have seen rather than from a guess.
 
-Offer four things, one line each:
+**Send this only once the booking is real:** the select call came back `accepted` and the query
+reads `complete`. Then one message, in this shape:
 
-> - **Invite a colleague** and book against each other, so you can watch it work with two real people
-> - **Use Selection Rules and Templates** – let Cronofy choose the host, or create requests from a
->   meeting type set up in advance
-> - **Create a request with the Embed** – let your users schedule from inside your product
-> - **Build your own booking page** – put the times you just picked from into your own product
+> Your interview with Doc is booked for Wednesday, December 2 at 4:30pm, and the invite is on its
+> way to jane@acme.com.
 >
-> Or tell me what you actually want to do with this.
+> That's *Set up a Sandbox* and *Create a request with the API* done from Cronofy's
+> [getting-started guide](https://docs.cronofy.com/developers/getting-started/). The guide's next
+> steps:
+>
+> 1. **[Create a request with the Embed](https://docs.cronofy.com/developers/getting-started/first-embed-request/)**
+>    – let your users schedule from inside your app
+> 2. **[Build your own booking page](https://docs.cronofy.com/developers/getting-started/headless-selection/)**
+>    – the calls you just booked with, in your own pages
+> 3. **[Use Selection Rules and Templates](https://docs.cronofy.com/developers/getting-started/rules-and-templates/)**
+>    – let Cronofy choose the host, or set up meeting types in advance
+> 4. **Invite a colleague** and book against each other, to see it work with two real people
+>
+> Or tell me what you'd rather do.
 
-The middle three are the remaining cards on
-<https://docs.cronofy.com/developers/getting-started/>. Steps 2 and 3 of this skill are the first
-two, *Set up a Sandbox* and *Create a request with the API*, and the booking they just made used the
-calls from the fourth, *Build your own booking page*. Say that in a clause when offering it, so the
-guide still lines up. **Keep the guide's names.** Someone who leaves the chat and reads the
-documentation should recognize what they already did, and find the page for what they picked.
+How to build it:
+
+- **The first line confirms the booking in their words**: the meeting as their product would call
+  it, who it is with, the time in their own time zone, and the address the invite went to. Nothing
+  about Scheduling Requests or slots.
+- **The second line places them in the guide.** They have done its first and third cards, *Set up a
+  Sandbox* and *Create a request with the API*, and booked with the fourth card's calls. Naming the
+  first two by their titles is what lets someone who closes the chat find their place in the docs.
+- **Options 1 to 3 are the guide's remaining cards, in the guide's order, under the guide's exact
+  titles, each linked to its page.** The link means anyone can read ahead or carry on without the
+  chat. The description after each title is yours, one short clause in their terms.
+- **Option 4 is the one addition the guide doesn't make**, so it comes after the guide's own.
+- **Numbered**, so a reply of "2" is enough.
+- **The open line is last, and nothing comes after it.** No summary, no encouragement, no recap of
+  what they just did.
+
+*Going to production* and *Beyond scheduling* are sections of the same guide page rather than cards,
+so they are not on the list. Both are reachable through the open line, and the table below routes
+them. **Keep the guide's names.** Someone who leaves the chat and reads the documentation should
+recognize what they already did, and find the page for what they picked.
 
 **The open one is not padding.** It is where "wire it into our product", "what happens when someone
 cancels" and "how does this work across 500 customers" come from, and those are the answers worth
@@ -469,10 +493,10 @@ Then take whatever they said and find it here:
 
 | They say | Go to |
 |---|---|
-| Invite a colleague | 5a |
-| Let Cronofy choose the host, or reuse a meeting type | 5b |
-| Their users scheduling from inside their product | 5c |
-| The times on their own page, not Cronofy's | 5d |
+| 1, or their users scheduling from inside their product | 5c |
+| 2, or the times on their own page, not Cronofy's | 5d |
+| 3, or letting Cronofy choose the host, or reusing a meeting type | 5b |
+| 4, or inviting a colleague | 5a |
 | Tell me when someone books or cancels | 5e |
 | One sandbox per customer, for production | 5f |
 | Wire it into their product | Not a build step. See below |
@@ -482,8 +506,8 @@ Then take whatever they said and find it here:
 **"Nothing yet" is a good outcome.** Someone who reached a booked meeting in ten minutes and stopped
 has learned exactly what they came to learn. Do not sell them the rest.
 
-Come back to this question after each piece. Finish one, show it working, ask again – and drop the
-named offers once they have outgrown them.
+Come back to this question after each piece. Finish one, show it working, then ask again with the
+same list minus what they have done. Drop the list altogether once they have outgrown it.
 
 ### When they ask you to wire it in
 

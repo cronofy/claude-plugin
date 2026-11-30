@@ -75,9 +75,14 @@ history has the detail behind each one.
 
 ## After the booking
 
-- **The menu is the guide's remaining cards, plus inviting a colleague.** Selection Rules and
-  Templates, the Embed, and building your own booking page, all under the guide's names. Inviting a
-  colleague is the one addition the guide doesn't make.
+- **One message, sent only once the booking is confirmed.** A line confirming it in the developer's
+  own words, a line saying which of the guide's steps they've now done, then the options.
+- **The options are the guide's remaining cards, plus inviting a colleague.** The Embed, building
+  your own booking page, and Selection Rules and Templates, in the guide's order, under its exact
+  titles, each linked to its page so anyone can carry on without the chat. Numbered, so "2" is a
+  full answer. Inviting a colleague comes last, as the one addition the guide doesn't make. The
+  guide's production and "beyond scheduling" sections aren't cards, so they're reached through the
+  open question.
 - **"Wire it into my code" isn't on the menu.** It's always reachable through the open question, and
   offering it first pushes people to build before they've seen enough.
 - **"Nothing yet" is a good outcome.** Someone who books a meeting and stops has learned what they
