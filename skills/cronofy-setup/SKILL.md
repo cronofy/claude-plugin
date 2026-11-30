@@ -191,6 +191,12 @@ has an account costs them real time and tells them you are not listening.
 **This is phase one, and it ends when the sandbox exists.** Credentials are Step 2. Do not ask for
 a token while they are still clicking through the dashboard.
 
+**Whatever they skip, they also skip the orientation in it.** Every row above drops someone into
+the middle of a flow they have not been reading, so each landing point has to stand on its own.
+Never say "the Hill Valley Futures page" or "as I mentioned" to someone who joined three steps
+later. Name things in full every time; it costs a clause, and the alternative is them asking what
+you are talking about.
+
 **Everything else waits.** Not whether they are evaluating or building for real, not how they want
 to work, not which integration shape they want. All of that is Step 4, once there is something to
 answer from.
@@ -238,20 +244,40 @@ Never make someone feel they turned up in the wrong place.
 
 ## Step 2 — Collect the credentials
 
-**Only once the sandbox exists.** Step 1 got them through the dashboard; this is the handover from
-their browser to their repo, and it is the first thing you ask them to do inside the project.
+**Only once the sandbox exists.** This is the handover from their browser to their repo.
+
+**Write it for someone who skipped Step 1.** Anyone who already had a sandbox came straight here,
+so they never watched the dashboard being walked through. To them "the Hill Valley Futures page" is
+a name out of nowhere. Give every location in full, as if for the first time, and never refer back
+to a step they may not have read. This is the branch where orientation is missing, so it is the
+branch that needs the most of it.
+
+| Value | Where it is |
+|---|---|
+| **API host** | Nowhere on screen — ask them. It is the data center they chose once at sign-up, and nothing since has mentioned it |
+| **Access token** | The sandbox's own page, under **API authorizations**. Cronofy names every sandbox **Hill Valley Futures**, so say so: that is the page title they are looking for |
+| **Client secret** | The application's page |
+
+That is everything the booking needs. Do not collect the Embed keys here — nothing before Step 5
+uses them, and asking for credentials you have no use for yet is the behaviour this whole flow is
+trying to avoid.
+
+**Offer to build the link.** `/oauth/applications/{application_id}/organizational_units` lands
+directly on the sandbox page, so if they paste the address they are on or give you the application
+id, hand it back as a link. Same rule as Step 1: only ever from an id they gave you.
+
+**Give the variable names.** Anyone editing `.env` by hand has to call them something, and a near
+miss like `CRONOFY_HOST` does not fail here. It fails much later as an empty host and an
+unexplained error. These are what the paste form writes and what the rest of this skill reads:
+
+```
+CRONOFY_API_HOST=
+CRONOFY_ACCESS_TOKEN=
+CRONOFY_CLIENT_SECRET=
+```
 
 The Sandbox is an Organizational Unit Cronofy creates, pre-populated with test members, Selection
-Rules and a Template, so everything can be built without connecting a real calendar. Say that only
-if they ask what they have just made.
-
-What you need: the **API host**, the Organizational Unit **access token** and the **client secret**.
-`references/sandbox.md` has where each one lives. That is everything the booking needs, so do not
-collect the Embed keys here — nothing before Step 5 uses them, and asking for credentials you have
-no use for yet is the behaviour this whole flow is trying to avoid.
-
-**Ask for the data center explicitly.** They chose it once, at sign-up, and nothing since has
-mentioned it. It is not written on the page they are looking at.
+Rules and a Template. Say that only if they ask what it is.
 
 ### Offer the paste form
 
