@@ -366,6 +366,16 @@ give you rather than one you inferred. For runs where nobody needs to receive an
 **Check the response against what you sent.** Undocumented fields return `200` and are silently
 dropped.
 
+**Keep `scheduling_request_id` from the response.** It is the handle on everything that happens to
+this request afterwards. These references carry no endpoint for reading a request back, so do not
+guess one — but without the id you cannot ask about this booking later even when you find the right
+call, and neither can their application. Hold it in the conversation, and say that their code will
+need to store it against their own record for the same reason.
+
+**Then wait.** Booking is theirs to do, and the next step depends on it having happened. Do not
+move on to Step 4 while the link is still unopened, and do not assume it was used because time has
+passed.
+
 ## Step 4 — Now ask what they want
 
 They have a booked meeting. This is the first point where a question earns its place, because it is
@@ -550,6 +560,10 @@ around it. The Sandbox path works today and is the right way to build while acce
   reviewable and not debuggable.
 - **Use their vocabulary.** An interview, a candidate, an appointment — not "a Scheduling Request
   for a recipient". Introduce the Cronofy term once alongside theirs, then use theirs.
+- **Their product's name is not vocabulary.** Say it when it is load-bearing, such as naming the
+  file a call belongs in. Never as colour. "No code in your product yet" tells them something they
+  already know about a thing they can see, and dropping their project name into a sentence that did
+  not need it is the same flex as opening with an audit of their repo.
 - **Never ask what the repo can tell you.** Every question you ask that the code already answers
   spends the developer's patience and teaches them you are not really reading it.
 
