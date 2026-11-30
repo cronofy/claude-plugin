@@ -291,13 +291,21 @@ Start it in the background, from the repository root so that it finds the right 
 node "<skill base>/assets/credential-form.js"
 ```
 
-It prints a `127.0.0.1` URL. **Give them that link and stop talking.** It serves a one-page form,
-writes the values straight into `.env`, warns if `.env` is not gitignored, chmods it to `600`, and
-exits on its own once submitted — which is also how you know they have finished.
+It prints a `127.0.0.1` URL.
 
-**Say where the values go, in the same breath as the link.** Local only, written to their own
-`.env`, nothing transmitted anywhere. A form asking for credentials that does not say this is one
-most people are right to be wary of.
+**Introduce it before you give them the link.** They have never seen this form, did not ask for one,
+and a bare `127.0.0.1` address asking for an access token is the exact shape of the thing people are
+told to be suspicious of. One sentence: what it is, that you started it, and that it is local.
+
+> I've opened a form for you to paste these into. It's running on your machine and writes straight
+> to `.env`, nothing goes anywhere else.
+
+Then the link, then stop. One sentence, not a paragraph — but never none. "Form's up" followed by a
+URL is not an introduction, it is an artefact appearing in the conversation with no explanation
+attached.
+
+The form writes the values into `.env`, warns if `.env` is not gitignored, chmods it to `600`, and
+exits on its own once submitted, which is also how you know they have finished.
 
 It takes `--env <path>` if the file is somewhere else, and `--port` if 4747 is busy. It accepts an
 internal or pre-production hostname, so it does not force one of the six public data centers.
