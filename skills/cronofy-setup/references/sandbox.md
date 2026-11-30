@@ -108,6 +108,11 @@ English, and the status code on its own does not:
   back will see this, and so will anyone picking up yesterday's half-finished setup. For a Sandbox,
   the fix is to copy the current token from the Hill Valley Futures page again. For a provisioned
   Organizational Unit, refresh it with the refresh token stored at provisioning time.
+
+  **This one also clears the host.** That instance recognised the token well enough to know it had
+  expired, which a different data center could not, since it would never have seen the token at
+  all. So `Token Expired` is good news about everything except the token, and nobody should be
+  re-checking their hostname after it.
 - **Anything else** — suspect the data center. A token from one instance returns `401` against
   another, and that reads like a bad token to anyone who does not know the instances are separate.
 
