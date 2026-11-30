@@ -98,8 +98,21 @@ curl -s -o /dev/null -w '%{http_code}\n' \
   "https://$CRONOFY_API_HOST/v1/organizational_unit_members"
 ```
 
-`200` means both are right, and the member list is what Step 3a needs. `401` almost always means
-the wrong data center rather than a bad token.
+`200` means both are right, and the member list is what Step 3a needs.
+
+**On a `401`, read the body before diagnosing anything.** It says which problem it is, in plain
+English, and the status code on its own does not:
+
+- **`Token Expired - you must refresh your token`** — the token is stale, not wrong. Organizational
+  Unit access tokens last **3600 seconds**. Anyone who collected one, went to a meeting and came
+  back will see this, and so will anyone picking up yesterday's half-finished setup. For a Sandbox,
+  the fix is to copy the current token from the Hill Valley Futures page again. For a provisioned
+  Organizational Unit, refresh it with the refresh token stored at provisioning time.
+- **Anything else** — suspect the data center. A token from one instance returns `401` against
+  another, and that reads like a bad token to anyone who does not know the instances are separate.
+
+Reading the body costs one line and saves sending someone to re-verify a data center that was never
+wrong. Both strings verified against a live environment, 2026-11-30.
 
 ---
 

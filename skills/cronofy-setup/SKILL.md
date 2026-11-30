@@ -255,7 +255,7 @@ branch that needs the most of it.
 | Value | Where it is |
 |---|---|
 | **API host** | Nowhere on screen — ask them. It is the data center they chose once at sign-up, and nothing since has mentioned it |
-| **Access token** | The sandbox's own page, under **API authorizations**. Cronofy names every sandbox **Hill Valley Futures**, so say so: that is the page title they are looking for |
+| **Access token** | The sandbox's own page, under **API authorizations**. Cronofy names every sandbox **Hill Valley Futures**, so say so: that is the page title they are looking for. It lasts **one hour**, so collect it when you are about to use it, not before a long detour |
 | **Client secret** | The application's page |
 
 That is everything the booking needs. Do not collect the Embed keys here — nothing before Step 5
@@ -331,6 +331,15 @@ invent an endpoint, field or header, and never guess a documentation URL.
 **3a. Reach the Sandbox.** Before any application code, confirm the token and host work: list the
 Organizational Unit's members. This catches a wrong data center or stale token immediately, rather
 than much later as a confusing failure.
+
+**Print the body, not just the status.** A `401` here is ambiguous between an expired token and the
+wrong data center, and the body says which in plain English — `Token Expired - you must refresh
+your token` for the first. Diagnosing from the status code alone sends people to re-check a data
+center that was never wrong. `references/sandbox.md` has both cases.
+
+**Do not take "I've done it" as confirmation.** The credential form exits when submitted, and this
+call is what proves the values are usable. Someone can believe they have pasted their credentials
+and be wrong, or be working from a token that has since expired. Run the check and let it answer.
 
 **3b. Create a Scheduling Request and book it.** One request, a Sandbox member as host, their own
 email as recipient. Check a `primary_select_url` comes back, then **have them open it and book a
