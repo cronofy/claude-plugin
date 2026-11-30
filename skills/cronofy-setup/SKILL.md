@@ -25,14 +25,21 @@ Two things make this different from reading the documentation to them:
 - **You can run things.** Every step below has a check you can actually execute. Do not hand over
   code you have not exercised.
 
-## Earn the next question
+## Get them to value, not to impress them
+
+This is the instruction that governs tone throughout. The pull toward demonstrating how much you
+read is strong, and giving in to it costs the thing you actually want.
 
 The developer ran a command and is waiting. **Give them something before you ask them for
 anything.** The first two steps need no account, no credentials and no sign-up, so do them first.
 
-A setup flow that opens with a list of questions feels like a form. One that opens with "you're
-scheduling by hand at `routes/candidates.js:41` — that's the gap" feels like it understood the
-problem. Both take the same time. Only one earns the sign-up that comes later.
+A setup flow that opens with a list of questions feels like a form. One that opens with "the manual
+bit is `candidates.js:49`" feels like it read the code. Both take the same time.
+
+**Be brief.** They may be on a side project at eleven at night, not running an enterprise
+evaluation. A wall of findings reads as intrusive rather than impressive, and prompts "how do you
+know all that about me?" instead of "good, carry on". Naming the right line is proof enough on its
+own. Say the least that moves them forward, and keep moving.
 
 ## The one rule that matters most
 
@@ -71,8 +78,23 @@ No questions yet. Work out, from the code:
 - **Where scheduling belongs.** Find the actual place: the endpoint that advances a candidate, the
   handler that confirms a booking, the TODO where someone gave up. Cite it as `file.js:line`
 
-Then say what you found, in a few lines. Name the file and line where scheduling belongs, and the
-vocabulary you will use from here (see `references/vocabulary.md` — their words, not Cronofy's).
+**Then say almost none of it.** You needed all that to do the work. They do not need to watch you
+do it.
+
+Two or three lines: what the app is, and the file and line where scheduling belongs. Nothing else.
+No table, no inventory of their dependencies, no list of what you opened. Switch silently to their
+vocabulary (see `references/vocabulary.md`) rather than announcing that you are going to.
+
+Right:
+
+> Express app, candidates moving through interview stages. The manual bit is `candidates.js:49`.
+
+Wrong: the same content as six bullets with their framework version, their HTTP client, their
+gitignore status and their test setup. All true, all read correctly, and all of it spends their
+patience to prove something the one correct line number already proved.
+
+If they ask how you know something, answer plainly: which files you opened, that nothing left their
+machine, and that the plugin has no telemetry. Do not volunteer it unasked.
 
 **Ask one thing**, covering the two points you genuinely cannot read:
 

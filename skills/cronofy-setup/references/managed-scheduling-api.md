@@ -187,7 +187,7 @@ All optional unless stated. Full list:
 
 ### What comes back
 
-A live `200` response (2026-11-30) carried `scheduling_request_id`, `slot_selection`,
+A live `200` response (nonprod, 2026-11-30) carried `scheduling_request_id`, `slot_selection`,
 `primary_select_url`, `summary`, `recipient_operations.view_url`,
 `integration_operations.simple_available_slots_url`, `recipients[]` each with their own
 `select_url`, `event`, `duration` and `coordinator_sub` (the application's own `sub`).
