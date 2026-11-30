@@ -15,7 +15,7 @@ where.
 In a terminal, anywhere:
 
 ```bash
-claude plugin marketplace add Jessicalive/claude-plugin && claude plugin install cronofy-setup@cronofy
+claude plugin marketplace add cronofy/claude-plugin && claude plugin install cronofy-setup@cronofy
 ```
 
 Run this **before** starting Claude Code. If you install from inside a running session you'll need
@@ -29,7 +29,7 @@ to restart it.
 Use your own project if you have one with a scheduling-shaped problem. Otherwise clone the fake ATS:
 
 ```bash
-git clone https://github.com/Jessicalive/brightpath-ats && cd brightpath-ats && npm install
+git clone https://github.com/cronofy/brightpath-ats && cd brightpath-ats && npm install
 ```
 
 It's a small applicant tracking system with candidates, interview stages and panels. Realistic
@@ -89,7 +89,7 @@ Tell us immediately if any of these happen:
 
 ## Reporting back
 
-Open an issue at https://github.com/Jessicalive/claude-plugin/issues, or just message Jessica.
+Open an issue at https://github.com/cronofy/claude-plugin/issues, or just message Jessica.
 
 Rough notes are fine. "Got stuck at step 3, didn't know which data center" is a better bug report
 than a paragraph of prose.

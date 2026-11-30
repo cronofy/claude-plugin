@@ -1,10 +1,10 @@
 {
   "name": "cronofy-setup",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Add Cronofy scheduling to your application. Picks the right integration shape, uses Cronofy's own SDKs and UI components, writes the glue code into your codebase, and verifies each step against a live Sandbox.",
   "author": { "name": "Cronofy", "email": "support@cronofy.com" },
   "homepage": "https://docs.cronofy.com/developers/getting-started/",
-  "repository": "https://github.com/Jessicalive/claude-plugin",
+  "repository": "https://github.com/cronofy/claude-plugin",
   "license": "MIT",
   "keywords": ["cronofy", "scheduling", "calendar", "interviews", "booking", "ats"]
 }

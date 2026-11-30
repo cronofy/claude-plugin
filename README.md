@@ -10,7 +10,7 @@ before telling you it works.
 ## Install
 
 ```bash
-claude plugin marketplace add Jessicalive/claude-plugin && claude plugin install cronofy-setup@cronofy
+claude plugin marketplace add cronofy/claude-plugin && claude plugin install cronofy-setup@cronofy
 ```
 
 Then open Claude Code in your project and say what you want:
@@ -68,7 +68,7 @@ secret, which go in your gitignored `.env` and are read from the environment.
 ## Trying it out
 
 This is an early trial and we're collecting feedback. [TESTING.md](TESTING.md) walks through it in
-about 20 minutes, including a [fake ATS](https://github.com/Jessicalive/brightpath-ats) to test
+about 20 minutes, including a [fake ATS](https://github.com/cronofy/brightpath-ats) to test
 against if you don't have a suitable project to hand.
 
 ## Early access
