@@ -1,12 +1,12 @@
 # Trying this out
 
 This is an early trial of a Claude Code plugin that sets up a Cronofy integration inside a
-developer's own codebase. We want to know whether it actually works and where it falls over.
+developer's own codebase. We want to know whether it works and where it falls over.
 
 **About 20 minutes**, most of it waiting on you rather than the plugin.
 
-You don't need to be a developer. If you get stuck, that's a finding, not a failure. Write down
-where.
+You don't need to be a developer. If you get stuck, write down where. That's what we're looking
+for.
 
 ---
 
@@ -21,7 +21,7 @@ claude plugin marketplace add cronofy/claude-plugin && claude plugin install cro
 Run this **before** starting Claude Code. If you install from inside a running session you'll need
 to restart it.
 
-> If you see `SSH clone failed, retrying with HTTPS`, that's normal and it carries on by itself.
+> If you see `SSH clone failed, retrying with HTTPS`, that's normal and it continues on its own.
 > You don't need GitHub SSH keys set up.
 
 ## 2. Get something to test it on
@@ -35,16 +35,13 @@ git clone https://github.com/cronofy/brightpath-ats && cd brightpath-ats && npm 
 It's a small applicant tracking system with candidates, interview stages and panels. Realistic
 enough to be a fair test.
 
-## 3. Get a Cronofy Sandbox
+## 3. Don't set up a Sandbox first
 
-Do this yourself rather than sharing credentials with anyone, including us. It's free and takes
-about five minutes.
+The plugin walks you through signing up, creating an application and creating a Sandbox, with a link
+for each. That opening is part of what we're testing, so let it do it. If you already have a
+Sandbox, say so when it asks and it'll skip ahead.
 
-1. Sign up at https://app.cronofy.com/sign_up/developer — no card needed
-2. Note which **data center** you pick
-3. Create an **application**. Not an *Internal Application*
-4. **Organizational Units** tab → **Create sandbox**
-5. Keep that page open. You'll need the access token under **API authorizations**
+Use your own account rather than sharing credentials with anyone, including us.
 
 ## 4. Run it
 
@@ -58,8 +55,9 @@ Then type:
 set up Cronofy
 ```
 
-Follow it from there. It shouldn't ask you anything until you've got a meeting booked, which should
-take about ten minutes. If it asks you to make a decision before that, that's worth telling us.
+Follow it from there. Before you have a meeting booked it should only ask you two things: how far
+you've already got with Cronofy, and where to send the booking invitation. If it asks you to choose
+between options before that, tell us.
 
 ---
 
@@ -67,10 +65,9 @@ take about ten minutes. If it asks you to make a decision before that, that's wo
 
 Don't write a report. Just note anything that matches these:
 
-- **Where did you nearly stop?** Any point you thought about giving up, or had to go and ask
-  somebody.
+- **Where did you nearly stop?** Any point you thought about giving up, or had to ask somebody.
 - **When did you first think it was going to work?** The exact moment, if you can place it.
-- **Anything it said that you didn't believe**, or had to go and check yourself.
+- **Anything it said that you didn't believe**, or had to check yourself.
 - **Anything it got wrong about your code**, if you used your own project.
 - **Anything that felt like too much, or not enough.** Too chatty, too terse, too fast, too slow.
 
@@ -82,14 +79,14 @@ irritating.
 Tell us immediately if any of these happen:
 
 - Asks you to paste a password, token or secret **into the chat**. It should only ever write
-  credentials to a gitignored `.env`, or offer you a form that runs on your own machine.
+  credentials to a gitignored `.env`, or open a form that runs on your own machine.
 - Commits anything, or pushes anything.
 - Sends your code or credentials anywhere. There's no telemetry in this plugin, and there shouldn't
   be.
 
 ## Reporting back
 
-Open an issue at https://github.com/cronofy/claude-plugin/issues, or just message Jessica.
+Open an issue at https://github.com/cronofy/claude-plugin/issues, or, if someone sent you this, message them.
 
-Rough notes are fine. "Got stuck at step 3, didn't know which data center" is a better bug report
-than a paragraph of prose.
+Rough notes are fine. "Got stuck at the credentials, didn't know which data center" is a better bug
+report than a paragraph of prose.

@@ -16,7 +16,7 @@ Source: <https://docs.cronofy.com/api-reference/fundamentals/api-libraries/>
 | Ruby | `gem install cronofy` (or `gem 'cronofy'`) | <https://github.com/cronofy/cronofy-ruby> |
 | Python | `pip install pycronofy` | <https://github.com/cronofy/pycronofy> |
 
-Ruby also has an OmniAuth strategy for user authorization: `gem 'omniauth-cronofy'` —
+Ruby also has an OmniAuth strategy for user authorization: `gem 'omniauth-cronofy'` –
 <https://github.com/cronofy/omniauth-cronofy>.
 
 **Java has no official SDK.** There is a community library, JCronofy
@@ -132,7 +132,7 @@ Includes a Slot Picker, Availability Viewer, Date Time Picker, Availability Rule
 Calendar Sync element, with a React wrapper and theming support.
 
 **If a developer is about to build a slot picker, stop and use these.** Rendering available times
-correctly across timezones, DST boundaries and partial-day rules is the exact thing worth not
+correctly across time zones, DST boundaries and partial-day rules is the exact thing worth not
 reimplementing.
 
 ---
@@ -154,6 +154,6 @@ scheduling feature. Worth naming if that is what the developer describes.
 | A calendar or slot-picking UI | Scheduler Embed, or UI Elements |
 | OAuth and token refresh | The SDK |
 | An availability calculation | The Availability API |
-| Timezone or DST handling | Cronofy's `tzid` fields |
-| Provisioning, members, Scheduling Requests | A thin HTTP client — not in the SDKs |
+| Time zone or DST handling | Cronofy's `tzid` fields |
+| Provisioning, members, Scheduling Requests | A thin HTTP client – not in the SDKs |
 | An agent that books meetings | The MCP Server |

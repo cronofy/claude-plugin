@@ -4,7 +4,7 @@ Cronofy's model is general. The developer's is not. Translate once, then speak t
 
 Introduce the Cronofy term alongside their word the first time it appears, then drop it:
 
-> "I'll provision an Organizational Unit for each hiring company — that's Cronofy's container for
+> "I'll provision an Organizational Unit for each hiring company – that's Cronofy's container for
 > one of your customers."
 
 After that it is the hiring company, the panel, the interview, the candidate. Not "a Scheduling
@@ -39,7 +39,7 @@ table and that page ever disagree, the page wins.
 | Members | Recruiters, interviewers, hiring managers |
 | Accounts | Each interviewer's connected calendars |
 | Selection Rules | Interview panels, and pools of interviewers |
-| Templates | Interview types and stages — phone screen, final panel |
+| Templates | Interview types and stages – phone screen, final panel |
 | Scheduling Request | An interview |
 | Recipient | The candidate |
 
@@ -77,8 +77,8 @@ The mapping is mechanical once two questions are answered:
 2. **Who gets scheduled, and who gets invited?** The first group are members; the second is the
    recipient.
 
-If the product does not fit — the people being scheduled are not the customer's staff, say, or
-there is no recurring meeting type — say so rather than forcing it onto one of the tables above,
+If the product does not fit – the people being scheduled are not the customer's staff, say, or
+there is no recurring meeting type – say so rather than forcing it onto one of the tables above,
 and work from the two questions directly.
 
 ---

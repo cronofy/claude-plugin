@@ -33,10 +33,10 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-- `organizational_unit_id` **required** — the application's own identifier for the customer, such
+- `organizational_unit_id` **required** – the application's own identifier for the customer, such
   as their id in the developer's system. Unique among the Organizational Units the application
   manages **in that data center**. Provisioning again with the same id updates it.
-- `name` **required** — typically the customer's name. Sent on every call.
+- `name` **required** – typically the customer's name. Sent on every call.
 
 ```json
 {
@@ -93,8 +93,8 @@ Content-Type: application/json; charset=utf-8
 
 How people become members depends on how the customer connects calendars:
 
-- **Service account (Enterprise Connect)** — people added become members automatically.
-- **Individual Connect** — each person connects their own calendars. Send them their
+- **Service account (Enterprise Connect)** – people added become members automatically.
+- **Individual Connect** – each person connects their own calendars. Send them their
   `operation_urls.individual_onboarding_url`; they become a member once connected.
 
 A Sandbox Organizational Unit holds at most 20 people.
@@ -144,9 +144,9 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-- `primary_select_url` — Cronofy's booking page. Send the recipient here when you do not want to
+- `primary_select_url` – Cronofy's booking page. Send the recipient here when you do not want to
   build a picker.
-- `integration_operations.simple_available_slots_url` — the times, to render inside the product.
+- `integration_operations.simple_available_slots_url` – the times, to render inside the product.
   Pair with UI Elements rather than a hand-built picker.
 - A **Selection Rule** can choose the host instead of naming one; a **Template** can supply the
   event details. See
@@ -157,7 +157,7 @@ Content-Type: application/json; charset=utf-8
 **`correlation_id` is not a parameter of this endpoint.** It is a **Scheduler Embed** attribute
 (`correlation-id`), which is why it shows up in webhook payloads as
 `metadata.scheduler.correlation_id`. Sending it in the create body returns `200` and is **silently
-ignored** — verified against a live environment on 2026-11-30, where it appeared nowhere in the
+ignored** – verified against a live environment on 2026-11-30, where it appeared nowhere in the
 response. Do not use it on the API path. This one is dangerous precisely because it looks like it
 worked.
 
@@ -166,7 +166,7 @@ your own record**, and matching on it when a webhook arrives. That is the reliab
 
 `tags` exists but is a different tool: an array of `{ "value": "…" }` objects for filtering in the
 Cronofy dashboard and for counting against booking limits. At most 32 tags, 64 characters each, `;`
-not allowed. Use it for categorisation, not as a correlation key.
+not allowed. Use it for categorization, not as a correlation key.
 
 ### Other parameters worth knowing
 
@@ -185,7 +185,7 @@ All optional unless stated. Full list:
 | `buffer.before` / `buffer.after` | Padding around the booked event |
 | `tags` | Dashboard filtering and booking limits, as above |
 
-### Which of these the response confirms — tested 2026-11-30
+### Which of these the response confirms – tested 2026-11-30
 
 Against a live nonprod environment, with a baseline request for comparison:
 
@@ -194,7 +194,7 @@ Against a live nonprod environment, with a baseline request for comparison:
 | `event.duration: { "minutes": 45 }` | top-level `duration: { "minutes": 45 }` (baseline: 30, confirming the documented default) |
 | `buffer: { "before": …, "after": … }` | top-level `buffer`, echoed intact |
 | `minimum_notice: { "minutes": N }` | **absent from the response** |
-| `event.location: { "description": … }` | **absent** — `event` came back holding only `summary` |
+| `event.location: { "description": … }` | **absent** – `event` came back holding only `summary` |
 
 So the response is a reliable witness for this family of fields: when a setting applies, it is
 echoed. **Do not tell a developer that `minimum_notice` or `event.location` works.** These references
@@ -232,8 +232,8 @@ settings.
 
 **Notification types** (`notification.type`):
 
-- `scheduling_request_time_chosen` — an initial slot was selected via the link
-- `scheduling_request_rescheduled` — the time changed, either because the recipient chose a new
+- `scheduling_request_time_chosen` – an initial slot was selected via the link
+- `scheduling_request_rescheduled` – the time changed, either because the recipient chose a new
   time or because the host moved the event in their own calendar. `notification.subtype` says which
 - `scheduling_request_cancelled`
 - `scheduling_request_declined`

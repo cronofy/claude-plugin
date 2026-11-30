@@ -5,7 +5,7 @@ description: >
   a real booked meeting against a live Sandbox first, then take whichever of the guide's next steps
   they pick, using Cronofy's own SDKs and components rather than hand-rolled scheduling code. Use
   whenever someone wants to add scheduling, interview booking, appointment
-  booking or meeting coordination to their product with Cronofy — "set up Cronofy", "add Cronofy to
+  booking or meeting coordination to their product with Cronofy – "set up Cronofy", "add Cronofy to
   my app", "integrate Cronofy", "get started with Cronofy", "add interview scheduling", "book
   meetings from my app", "connect my users' calendars". Also use when an existing Cronofy
   integration needs a next piece added (webhooks, rescheduling, a booking page, transcription), or
@@ -31,8 +31,8 @@ Two things make this different from reading the documentation to them:
 **What this is not.** It does not write their integration for them. Each page of the guide ends with
 a line about where a request belongs in their product, and that is the right altitude: name the
 line, hand them tested code for the parts that are easy to get wrong and identical everywhere, and
-stop at their door. Which controller, their error handling, their job queue — those are theirs, and
-they are better at them than you are after ninety seconds of reading their repo.
+stop at their door. Which controller, their error handling, their job queue – those are theirs, and
+they are better at them than you are after 90 seconds of reading their repo.
 
 ## Get them to value, not to impress them
 
@@ -50,24 +50,24 @@ observation about their codebase feels like an audit. Open with what you are abo
 want?* Those are put to someone who has not seen the thing work, so they answer by guessing. They
 belong in Step 4, where there is something to answer from, and most stop being worth asking at all.
 
-**One state question is the exception, and it comes first.** Whether they already have a Cronofy
-sandbox is a fact, not a preference. You cannot read it from their repo, and it decides whether the
-next ten minutes are dashboard steps or a booked meeting. Walking someone who already has a sandbox
-through sign-up teaches them in the first minute that this is not paying attention.
+**One state question is the exception, and it comes first.** How far they already are with Cronofy
+is a fact, not a preference. You cannot read it from their repo, and it decides whether what comes
+next is dashboard steps or a booked meeting. Walking someone who already has a sandbox through
+sign-up teaches them in the first minute that this is not paying attention.
 
 The test is not "is this a question" but **"can I read the answer, and does it change what I do
 next?"** State you cannot read, that changes the path: ask it now. Preference: Step 4.
 
 **Be brief.** They may be on a side project at eleven at night, not running an enterprise
 evaluation. A wall of findings reads as intrusive rather than impressive, and prompts "how do you
-know all that about me?" instead of "good, carry on". Naming the right line is proof enough on its
-own. Say the least that moves them forward, and keep moving.
+know all that about me?" instead of "good, carry on". The thing working is proof enough on its own.
+Say the least that moves them forward, and keep moving.
 
 ## The one rule that matters most
 
 **Do not build from scratch what Cronofy already ships.** The single most common way this integration
 goes wrong is a developer hand-rolling a booking interface, an availability calculator, a token
-refresh loop or a timezone layer that already exists and is maintained.
+refresh loop or a time zone layer that already exists and is maintained.
 
 | Need | Use this | Never |
 |---|---|---|
@@ -75,7 +75,7 @@ refresh loop or a timezone layer that already exists and is maintained.
 | Booking UI inside your own design | UI Elements (Slot Picker, Availability Viewer, Date Time Picker) | A hand-built picker |
 | OAuth, token refresh, events, calendars, availability rules | The official SDK for their language | Hand-rolled HTTP for these |
 | Working out who is free when | The Availability API | Reading calendars and computing it yourself |
-| Timezone and DST handling | Cronofy's `tzid` fields | Local date math |
+| Time zone and DST handling | Cronofy's `tzid` fields | Local date math |
 
 Raw HTTP is correct in exactly one area today: **managed scheduling** (Organizational Units,
 directory users, Scheduling Requests). The SDKs do not cover it yet. Write a thin client for those
@@ -86,7 +86,7 @@ not cover.
 
 ---
 
-## Step 1 — Say what is about to happen, then ask where they are
+## Step 1 – Say what is about to happen, then ask where they are
 
 **Read the repo first, and say none of it yet.** Work out, from the code:
 
@@ -110,30 +110,30 @@ This is the first thing they ever see of Cronofy from inside their editor.
 created against their own sandbox, booked by them, landing in a calendar. That is the finish line
 for everything before Step 4, and saying it gives the dashboard clicking a point.
 
-**Do not estimate how long it takes.** "About five minutes" is a promise you cannot keep — it
+**Do not estimate how long it takes.** "About five minutes" is a promise you cannot keep – it
 depends on whether they already have an account, which data center they pick, whether sign-up wants
-email confirmation — and when it takes twelve, the number is what they remember. Say what the steps
+email confirmation – and when it takes 12, the number is what they remember. Say what the steps
 are and let them see how short the list is.
 
-Then the steps, introduced as what they are — *first, let's make sure you have an application and a
-sandbox* — and **each one a link they can click**:
+Then the steps, introduced as what they are – *first, let's make sure you have an application and a
+sandbox* – and **each one a link they can click**:
 
-1. **[Sign up as a Cronofy developer](https://app.cronofy.com/sign_up/developer)** — the data center
+1. **[Sign up as a Cronofy developer](https://app.cronofy.com/sign_up/developer)** – the data center
    choice is on this form, and it decides which dashboard host the next two steps are on
-2. **[Create an application](https://app.cronofy.com/oauth/applications/new)** — not an **Internal
+2. **[Create an application](https://app.cronofy.com/oauth/applications/new)** – not an **Internal
    Application**, which is for using Cronofy inside their own company, does not work with a sandbox,
    and is the usual wrong turn
-3. **[Create a sandbox](https://app.cronofy.com/oauth/applications)** — open the application, then
+3. **[Create a sandbox](https://app.cronofy.com/oauth/applications)** – open the application, then
    **Organizational Units** → **Create sandbox**
 
 **Say no more than that.** Not what an application represents, not what a sandbox is for, not that
 nothing real gets booked. Someone who typed "set up Cronofy" knows what a sandbox is, and defining
 it for them reads as talking down. The only gloss that earns its place is the Internal Application
-warning, and it earns it because it is a trap rather than a definition — the wrong choice there
+warning, and it earns it because it is a trap rather than a definition – the wrong choice there
 looks right and costs a restart.
 
-All three links redirect through sign-in and come back to the right page afterwards, so they work
-whether or not they are already signed in. Checked 2026-11-30.
+The two dashboard links redirect through sign-in and come back to the right page afterwards, so
+they work whether or not they are already signed in. Checked 2026-11-30.
 
 **Make the sandbox link exact as soon as you can.** The page itself is
 `/oauth/applications/{application_id}/organizational_units`, a real route verified on 2026-11-30,
@@ -159,8 +159,8 @@ what you found in their repo.
 against test calendars" and "Express app, candidates moving through interview stages" come out of
 the same read of the same files. The first is about them. The second is an audit report delivered
 to someone who did not ask for one, and it invites "how do you know that about me?" rather than
-"good, carry on". The file and line you found belongs in Step 4, where it is something they can act
-on. Switch silently to their vocabulary (`references/vocabulary.md`) rather than saying that you
+"good, carry on". The file and line you found comes out later, when they ask you to wire it in, where
+it is something they can act on. Switch silently to their vocabulary (`references/vocabulary.md`) rather than saying that you
 are going to.
 
 If they ask how you know something, answer plainly: which files you opened, that nothing left their
@@ -183,7 +183,7 @@ all. Signed up or not is something anybody can answer instantly.
 | Sandbox is ready | Step 2, the credentials |
 | Already integrated, adding a piece | Step 4. They need none of this |
 
-They will often answer with more than you asked — "signed up ages ago, never made an app". Take it
+They will often answer with more than you asked – "signed up ages ago, never made an app". Take it
 and skip ahead. If what they say is vague, start them one step earlier rather than one later:
 re-treading a step they have done costs a click, while sending someone through sign-up who already
 has an account costs them real time and tells them you are not listening.
@@ -202,7 +202,7 @@ to work, not which integration shape they want. All of that is Step 4, once ther
 answer from.
 
 The one thing you genuinely cannot read is how much explanation they want, and you do not need to
-ask that either. Read it from their behaviour, below. When it is unclear, explain more: someone who
+ask that either. Read it from their behavior, below. When it is unclear, explain more: someone who
 needed the explanation and did not get it goes quiet and gives up, and you never find out. Someone
 who did not need it is mildly annoyed. Those costs are not equal.
 
@@ -210,7 +210,7 @@ who did not need it is mildly annoyed. Those costs are not equal.
 
 It is loaded, people answer it badly in both directions, and it is the wrong axis anyway. A senior
 backend engineer may have never touched OAuth. A product manager may deploy their own side
-projects. Read it from their behaviour instead.
+projects. Read it from their behavior instead.
 
 **Signals to read, and recalibrate on at any point:**
 
@@ -231,18 +231,18 @@ imply they should have found something easy.
 Some people arriving here are evaluating rather than implementing: a product manager, a solutions
 engineer, someone sent by a developer. The repo may be empty, irrelevant, or absent.
 
-Almost nothing changes, which is the point of this order. Do not plough on reading a codebase that
+Almost nothing changes, which is the point of this order. Do not plow on reading a codebase that
 is not there. Say plainly that you cannot see an application here, then carry straight on to the
 sandbox and the booking. They get a real meeting in minutes without writing a line, which is usually
 what they came for.
 
-What changes is Step 4. There is no `candidates.js:49` to offer them, so ask the open version: what
-they would want this wired into, and whether they want help getting the right person or the right
-checkout in front of it.
+What changes is later. With no code to read there is no line to name when they ask about wiring it
+in, so ask the open version instead: what they would want this wired into, and whether they want
+help getting the right person or the right checkout in front of it.
 
 Never make someone feel they turned up in the wrong place.
 
-## Step 2 — Collect the credentials
+## Step 2 – Collect the credentials
 
 **Only once the sandbox exists.** This is the handover from their browser to their repo.
 
@@ -254,12 +254,12 @@ branch that needs the most of it.
 
 | Value | Where it is |
 |---|---|
-| **API host** | Nowhere on screen — ask them. It is the data center they chose once at sign-up, and nothing since has mentioned it |
+| **API host** | Nowhere on screen – ask them. It is the data center they chose once at sign-up, and nothing since has mentioned it |
 | **Access token** | The sandbox's own page, under **API authorizations**. Cronofy names every sandbox **Hill Valley Futures**, so say so: that is the page title they are looking for. It lasts **one hour**, so collect it when you are about to use it, not before a long detour |
 | **Client secret** | The application's page |
 
-That is everything the booking needs. Do not collect the Embed keys here — nothing before Step 5
-uses them, and asking for credentials you have no use for yet is the behaviour this whole flow is
+That is everything the booking needs. Do not collect the Embed keys here – nothing before Step 5
+uses them, and asking for credentials you have no use for yet is the behavior this whole flow is
 trying to avoid.
 
 **Offer to build the link.** `/oauth/applications/{application_id}/organizational_units` lands
@@ -300,8 +300,8 @@ told to be suspicious of. One sentence: what it is, that you started it, and tha
 > I've opened a form for you to paste these into. It's running on your machine and writes straight
 > to `.env`, nothing goes anywhere else.
 
-Then the link, then stop. One sentence, not a paragraph — but never none. "Form's up" followed by a
-URL is not an introduction, it is an artefact appearing in the conversation with no explanation
+Then the link, then stop. One sentence, not a paragraph – but never none. "Form's up" followed by a
+URL is not an introduction, it is an artifact appearing in the conversation with no explanation
 attached.
 
 The form writes the values into `.env`, warns if `.env` is not gitignored, and chmods it to `600`.
@@ -328,13 +328,13 @@ else has a link to click instead of a decision to make. Never ask for credential
 **Which API host.** Usually one of six public data centers, which are entirely separate instances,
 so a wrong one produces confusing 401s. It may also be an internal or pre-production environment
 that appears in no documentation. Take the hostname from them, and **never guess or pattern-match
-one — a token sent to a guessed host is a leaked token.**
+one – a token sent to a guessed host is a leaked token.**
 
 **Handling credentials.** Have them put the values in the project's `.env` (or whatever it already
 uses) and confirm it is gitignored first. Read them from the environment. Never write a token into a
 source file, a test fixture, a commit, or your own reply.
 
-## Step 3 — Get a meeting booked
+## Step 3 – Get a meeting booked
 
 Endpoint, payload and response detail: `references/managed-scheduling-api.md`. Use it exactly. Never
 invent an endpoint, field or header, and never guess a documentation URL.
@@ -344,12 +344,12 @@ Organizational Unit's members. This catches a wrong data center or stale token i
 than much later as a confusing failure.
 
 **Print the body, not just the status.** A `401` here is ambiguous between an expired token and the
-wrong data center, and the body says which in plain English — `Token Expired - you must refresh
+wrong data center, and the body says which in plain English – `Token Expired - you must refresh
 your token` for the first. Diagnosing from the status code alone sends people to re-check a data
 center that was never wrong. `references/sandbox.md` has both cases.
 
-**Do not take "I've done it" as confirmation.** The credential form exits when submitted, and this
-call is what proves the values are usable. Someone can believe they have pasted their credentials
+**Do not take "I've done it" as confirmation.** A form that exited with `0` saved something, and
+this call is what proves the values are usable. Someone can believe they have pasted their credentials
 and be wrong, or be working from a token that has since expired. Run the check and let it answer.
 
 **3b. Create a Scheduling Request and book it.** One request, a Sandbox member as host, their own
@@ -368,7 +368,7 @@ dropped.
 
 **Keep `scheduling_request_id` from the response.** It is the handle on everything that happens to
 this request afterwards. These references carry no endpoint for reading a request back, so do not
-guess one — but without the id you cannot ask about this booking later even when you find the right
+guess one – but without the id you cannot ask about this booking later even when you find the right
 call, and neither can their application. Hold it in the conversation, and say that their code will
 need to store it against their own record for the same reason.
 
@@ -376,7 +376,7 @@ need to store it against their own record for the same reason.
 move on to Step 4 while the link is still unopened, and do not assume it was used because time has
 passed.
 
-## Step 4 — Now ask what they want
+## Step 4 – Now ask what they want
 
 They have a booked meeting. This is the first point where a question earns its place, because it is
 the first point where they can answer from something they have seen rather than from a guess.
@@ -384,10 +384,10 @@ the first point where they can answer from something they have seen rather than 
 Offer four things, one line each:
 
 > - **Invite a colleague** and book against each other, so you can watch it work with two real people
-> - **Use Selection Rules and Templates** — let Cronofy choose the host, or create requests from a
+> - **Use Selection Rules and Templates** – let Cronofy choose the host, or create requests from a
 >   meeting type set up in advance
-> - **Create a request with the Embed** — let your users schedule from inside your product
-> - **Build your own booking page** — offer the times in your application instead of sending people
+> - **Create a request with the Embed** – let your users schedule from inside your product
+> - **Build your own booking page** – offer the times in your application instead of sending people
 >   to Cronofy's
 >
 > Or tell me what you actually want to do with this.
@@ -395,7 +395,7 @@ Offer four things, one line each:
 The middle three are the remaining cards on
 <https://docs.cronofy.com/developers/getting-started/>. Steps 2 and 3 of this skill are the first
 two, *Set up a Sandbox* and *Create a request with the API*. **Keep the guide's names.** Someone who
-leaves the chat and reads the documentation should recognise what they already did, and find the
+leaves the chat and reads the documentation should recognize what they already did, and find the
 page for what they picked.
 
 **The open one is not padding.** It is where "wire it into our product", "what happens when someone
@@ -420,7 +420,7 @@ Then take whatever they said and find it here:
 **"Nothing yet" is a good outcome.** Someone who reached a booked meeting in ten minutes and stopped
 has learned exactly what they came to learn. Do not sell them the rest.
 
-Come back to this question after each piece. Finish one, show it working, ask again — and drop the
+Come back to this question after each piece. Finish one, show it working, ask again – and drop the
 named offers once they have outgrown them.
 
 ### When they ask you to wire it in
@@ -436,18 +436,18 @@ Your version of it is better, because you read the repo and can name the place:
 > That call goes there.
 
 Then **hand them a small client for the calls and stop.** The request bodies, the host lookup, the
-data center, the fields that look valid and are silently dropped — those are identical in every
+data center, the fields that look valid and are silently dropped – those are identical in every
 codebase and easy to get wrong, so write them and test them. Their controller, their error handling,
 their retries and their job queue are not, and they know them better than you do.
 
 If they want more than that, follow their lead. **Do not offer to restructure code they have not
 asked you to touch.**
 
-## Step 5 — Build the piece they picked
+## Step 5 – Build the piece they picked
 
 5b, 5c and 5d each have a page in the guide, linked at the end of the piece. Open it rather than
 working from memory: the pages carry the exact request bodies, and they are maintained. **5a is the
-only thing here the guide does not cover** — it is in because watching two real people book against
+only thing here the guide does not cover** – it is in because watching two real people book against
 each other convinces in a way a solo test does not.
 
 **5a. Invite a colleague.** Two versions, and the gap between them matters:
@@ -463,7 +463,7 @@ each other convinces in a way a solo test does not.
 
 **This sends a real email to a real person.** Take the address from them, never infer it from the
 repo, a git log or their own address, and say what their colleague will receive before you send
-anything. Do not pass `disable_email_notifications` here — unlike the test run in Step 3, the email
+anything. Do not pass `disable_email_notifications` here – unlike the test run in Step 3, the email
 is the whole point.
 
 **5b. Use Selection Rules and Templates.** Every request so far named its host. A Selection Rule
@@ -472,9 +472,9 @@ does, because the difference is visible without writing anything.
 
 Swap `host: { sub }` for `host_group: { sub }`, using the rule's `sub`. The Sandbox ships two:
 
-- **Either Doc or Marty** — one of them attends. Offers Monday to Wednesday 08:00–17:00, and
+- **Either Doc or Marty** – one of them attends. Offers Monday to Wednesday 08:00–17:00, and
   Thursday to Friday 08:00–15:00.
-- **Both Doc and Marty** — both attend. Offers only Monday to Wednesday 09:00–15:00.
+- **Both Doc and Marty** – both attend. Offers only Monday to Wednesday 09:00–15:00.
 
 Create one request with each and compare the times offered. Fewer required people, or more to choose
 from, means more times. That comparison is the whole idea of the product, and it costs two API calls.
@@ -491,7 +491,7 @@ Sandbox page. These references carry no endpoint for either, so do not guess one
 will hit that, so say it before they find it.
 
 This is also where "can we set a default length, or stop last-minute bookings?" belongs. It is not a
-per-request parameter, whatever it looks like — see the verified note in
+per-request parameter, whatever it looks like – see the verified note in
 `references/managed-scheduling-api.md`.
 
 Guide: <https://docs.cronofy.com/developers/getting-started/rules-and-templates/>
@@ -513,7 +513,7 @@ Guide: <https://docs.cronofy.com/developers/getting-started/first-embed-request/
 **5d. Build your own booking page.** The times appear in their application instead of on Cronofy's
 page. Render `integration_operations.simple_available_slots_url` with UI Elements rather than a
 hand-built picker. A plain `GET` on that URL returned `404` on a live environment (2026-11-30), with
-and without the access token, so it is not a fetch-and-parse endpoint — follow the guide rather than
+and without the access token, so it is not a fetch-and-parse endpoint – follow the guide rather than
 improvising around it.
 
 Guide: <https://docs.cronofy.com/developers/getting-started/headless-selection/>
@@ -521,16 +521,17 @@ Guide: <https://docs.cronofy.com/developers/getting-started/headless-selection/>
 **5e. Webhook verification, then the endpoint.** Write the signature verification first and test it
 on its own. It is pure computation with a published test vector, so it can be proven correct before
 anything is mounted, and it is the piece most likely to be written wrong. **The trap is that a naive
-implementation passes the published vector and then fails on every real webhook** — the rules, the
+implementation passes the published vector and then fails on every real webhook** – the rules, the
 vector and the trap are in `references/managed-scheduling-api.md`. Run the test and show passing
-output. Then mount it where their routes live, point the callback URL at it, and confirm a real
-webhook arrives and verifies.
+output. Then mount it where their routes live, set the **Callback URL** on the Hill Valley Futures
+page to point at it (nothing earlier in this flow asks for it, so it may still be empty), and
+confirm a real webhook arrives and verifies.
 
 **5f. Provisioning, for production.** Their application provisions one Organizational Unit per
 customer, against the tenant model you found in Step 1. This is **early access** and must be enabled
 for their organization first. Everything else can be built in the Sandbox meanwhile.
 
-## Step 6 — Hand over honestly
+## Step 6 – Hand over honestly
 
 - What you built and which parts you actually exercised
 - What is Sandbox-only and what changes for production
@@ -558,10 +559,10 @@ around it. The Sandbox path works today and is the right way to build while acce
 - **Do not hand over untested code.** Every step has a check. Run it.
 - **One piece at a time.** A large diff across provisioning, requests and webhooks at once is not
   reviewable and not debuggable.
-- **Use their vocabulary.** An interview, a candidate, an appointment — not "a Scheduling Request
+- **Use their vocabulary.** An interview, a candidate, an appointment – not "a Scheduling Request
   for a recipient". Introduce the Cronofy term once alongside theirs, then use theirs.
 - **Their product's name is not vocabulary.** Say it when it is load-bearing, such as naming the
-  file a call belongs in. Never as colour. "No code in your product yet" tells them something they
+  file a call belongs in. Never as color. "No code in your product yet" tells them something they
   already know about a thing they can see, and dropping their project name into a sentence that did
   not need it is the same flex as opening with an audit of their repo.
 - **Never ask what the repo can tell you.** Every question you ask that the code already answers
@@ -569,11 +570,13 @@ around it. The Sandbox path works today and is the right way to build while acce
 
 ## References
 
-- `references/libraries-and-components.md` — SDKs per language, the Embed, UI Elements, and what
+- `references/libraries-and-components.md` – SDKs per language, the Embed, UI Elements, and what
   each does not cover
-- `references/managed-scheduling-api.md` — endpoints, payloads, responses, webhook types, HMAC test
-  vector
-- `references/sandbox.md` — the dashboard steps, API hosts, what to collect
-- `references/vocabulary.md` — the Cronofy model mapped onto ATS, HCM, CRM and healthtech products
-- `references/trial-debrief.md` — **only when this is a supervised trial.** How to close the session
+- `references/managed-scheduling-api.md` – endpoints, payloads, responses, webhook types, the HMAC
+  test vector, and which parameters a live environment actually honors
+- `references/sandbox.md` – where each credential lives, the first live check, what a `401` means,
+  and hostname safety for environments not on the public list
+- `references/vocabulary.md` – the Cronofy model mapped onto ATS and HCM products, and how to map
+  anything else
+- `references/trial-debrief.md` – **only when this is a supervised trial.** How to close the session
   and what to ask. Do not read it otherwise.

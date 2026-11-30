@@ -41,7 +41,7 @@ Ask for these once, and have them stored safely before anything is pasted anywhe
 
 **Before they paste anything:** confirm the project's `.env` (or equivalent) is gitignored, and have
 them put the values there. Read from the environment. Never write a credential into a source file,
-a test fixture, a commit, or a reply. If the repository has secret scanning, say so — it will block
+a test fixture, a commit, or a reply. If the repository has secret scanning, say so – it will block
 the commit, which is the correct outcome but a confusing surprise.
 
 ---
@@ -78,7 +78,7 @@ Ways the developer can find the real one:
 Confirm it resolves before sending anything to it:
 
 ```bash
-# No credentials involved — just checks the host exists and answers.
+# No credentials involved – just checks the host exists and answers.
 curl -s -o /dev/null -w '%{http_code}\n' --max-time 10 "https://$CRONOFY_API_HOST/v1/account"
 ```
 
@@ -103,17 +103,17 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 **On a `401`, read the body before diagnosing anything.** It says which problem it is, in plain
 English, and the status code on its own does not:
 
-- **`Token Expired - you must refresh your token`** — the token is stale, not wrong. Organizational
+- **`Token Expired - you must refresh your token`** – the token is stale, not wrong. Organizational
   Unit access tokens last **3600 seconds**. Anyone who collected one, went to a meeting and came
   back will see this, and so will anyone picking up yesterday's half-finished setup. For a Sandbox,
   the fix is to copy the current token from the Hill Valley Futures page again. For a provisioned
   Organizational Unit, refresh it with the refresh token stored at provisioning time.
 
-  **This one also clears the host.** That instance recognised the token well enough to know it had
+  **This one also clears the host.** That instance recognized the token well enough to know it had
   expired, which a different data center could not, since it would never have seen the token at
   all. So `Token Expired` is good news about everything except the token, and nobody should be
   re-checking their hostname after it.
-- **Anything else** — suspect the data center. A token from one instance returns `401` against
+- **Anything else** – suspect the data center. A token from one instance returns `401` against
   another, and that reads like a bad token to anyone who does not know the instances are separate.
 
 Reading the body costs one line and saves sending someone to re-verify a data center that was never
