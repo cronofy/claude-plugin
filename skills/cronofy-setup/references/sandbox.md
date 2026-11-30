@@ -13,33 +13,22 @@ Reference: <https://docs.cronofy.com/developers/getting-started/set-up-a-sandbox
 
 ## The steps
 
-1. **Sign up** at <https://app.cronofy.com/sign_up/developer>.
+Send them to <https://docs.cronofy.com/developers/getting-started/set-up-a-sandbox/>, which is
+maintained and carries screenshots. In outline: sign up, create an application (**not** an Internal
+Application — the page warns about it and it is still the usual wrong turn), create the Sandbox from
+the **Organizational Units** tab, set a callback URL, and look at the members. The Organizational
+Unit id is `hill_valley_futures_sandbox` and **Doc Brown** is the member the documentation uses as
+a host.
 
-   Sign-up asks which of six data centers to use. The account and all its data live in that one
-   instance, and **no data flows between them**. Note which one was chosen; every API call needs
-   the matching host.
+Two things that page will not do, and you must:
 
-2. **Create an application.** After signing up they land on Application management. An application
-   represents their product.
+- **Ask which data center they chose at sign-up.** It is a one-time choice in the sign-up form, and
+  every API call afterwards needs the matching host. Nothing later reminds them.
+- **Ask for the values below.** The page shows where each one lives; it does not tell them to
+  collect them, and a developer who has finished the page still has nothing written down.
 
-   > Do **not** create an **Internal Application**. Those are for using Cronofy inside their own
-   > company and do not work with the Sandbox. This is an easy wrong turn and costs a restart.
-
-3. **Create the Sandbox.** Organizational Units tab in the left navigation → **Create sandbox**.
-
-   They land on the Hill Valley Futures page. The Organizational Unit id is
-   `hill_valley_futures_sandbox`.
-
-   Each application gets one Sandbox. Once created the button disappears. If they see "Your sandbox
-   couldn't be created", retry, then contact support if it persists.
-
-4. **Set the callback URL** on the Hill Valley Futures page, so Scheduling Request webhooks have
-   somewhere to go. While developing, a request inspector or temporary webhook testing site is
-   enough to watch them arrive. Swap it for their real endpoint once the build has a webhook route.
-
-5. **Note the members.** View Members on the Hill Valley Futures page lists the test members. **Doc
-   Brown** is the one the documentation uses as a host. A member's `sub` is what a Scheduling
-   Request takes as its host.
+For the callback URL, a request inspector or temporary webhook testing site is enough while
+developing. Swap it for their real endpoint once the build has a webhook route.
 
 ---
 
@@ -64,22 +53,12 @@ the commit, which is the correct outcome but a confusing surprise.
 
 ## Data centers
 
-`{data_center_url}` is one of:
+Six public ones. <https://docs.cronofy.com/developers/temporal-grid/data-centers/> lists each with
+its API host, its dashboard host and its SDK identifier, which is more than a copy here would carry.
 
-| Host | Region |
-|---|---|
-| `api.cronofy.com` | United States |
-| `api-uk.cronofy.com` | United Kingdom |
-| `api-de.cronofy.com` | Germany |
-| `api-au.cronofy.com` | Australia |
-| `api-ca.cronofy.com` | Canada |
-| `api-sg.cronofy.com` | Singapore |
-
-They are entirely separate instances. A token from one returns `401` against another, which reads
-like an expired or malformed token and sends people down the wrong path. **Confirm the data center
-before debugging any auth failure.**
-
-Reference: <https://docs.cronofy.com/developers/temporal-grid/data-centers/>
+What matters while you work: they are entirely separate instances, so a token from one returns `401`
+against another. That reads like an expired or malformed token and sends people down the wrong
+path. **Confirm the data center before debugging any auth failure.**
 
 ### Environments that are not on this list
 
