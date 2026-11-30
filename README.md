@@ -10,7 +10,7 @@ before telling you it works.
 ## Install
 
 ```bash
-claude plugin marketplace add cronofy/claude-plugin && claude plugin install cronofy-setup@cronofy
+claude plugin marketplace add Jessicalive/claude-plugin && claude plugin install cronofy-setup@cronofy
 ```
 
 Then open Claude Code in your project and say what you want:
