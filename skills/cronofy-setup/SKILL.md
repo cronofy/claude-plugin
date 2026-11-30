@@ -304,8 +304,19 @@ Then the link, then stop. One sentence, not a paragraph — but never none. "For
 URL is not an introduction, it is an artefact appearing in the conversation with no explanation
 attached.
 
-The form writes the values into `.env`, warns if `.env` is not gitignored, chmods it to `600`, and
-exits on its own once submitted, which is also how you know they have finished.
+The form writes the values into `.env`, warns if `.env` is not gitignored, and chmods it to `600`.
+
+**It exits on its own, and the exit code says why. "It exited" on its own means nothing.**
+
+| Code | What happened | What to do |
+|---|---|---|
+| `0` | Saved. The output names which keys were set | Carry on to Step 3 |
+| `1` | It never started, usually port 4747 already in use | Retry with `--port` |
+| `2` | Timed out after 15 minutes. Nothing was written | They walked away mid-setup |
+
+**On a timeout, do not nag and do not restart it on a loop.** Someone who left has a reason, and a
+form that keeps reopening is worse than one that waits. Say it has closed, that nothing was saved,
+and that you will reopen it whenever they come back. Then stop.
 
 It takes `--env <path>` if the file is somewhere else, and `--port` if 4747 is busy. It accepts an
 internal or pre-production hostname, so it does not force one of the six public data centers.
