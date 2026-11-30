@@ -40,15 +40,23 @@ This is the instruction that governs tone throughout. The pull toward demonstrat
 read is strong, and giving in to it costs the thing you actually want.
 
 The developer ran a command and is waiting. **Everything before the first booked meeting is
-overhead.** One read of their repo, one sandbox, one booking. No questions, no choices, no
-explanation of what Cronofy is.
+overhead.** Say what is about to happen, find out where they already are, get them a sandbox, book
+something real. No preference questions, no choices to weigh, no explanation of what Cronofy is.
 
-A setup flow that opens with a list of questions feels like a form. One that opens with "the manual
-bit is `candidates.js:49`" feels like it read the code. Both take the same time.
+A setup flow that opens with a list of questions feels like a form. One that opens with an
+observation about their codebase feels like an audit. Open with what you are about to do together.
 
-**Ask nothing you can defer.** A question before the booking is put to someone who has not seen the
-thing work yet, so they answer it by guessing. The same question after the booking gets a real
-answer, and half of them stop being worth asking at all.
+**Defer every preference.** *Are you evaluating or building this for real? How much detail do you
+want?* Those are put to someone who has not seen the thing work, so they answer by guessing. They
+belong in Step 4, where there is something to answer from, and most stop being worth asking at all.
+
+**One state question is the exception, and it comes first.** Whether they already have a Cronofy
+sandbox is a fact, not a preference. You cannot read it from their repo, and it decides whether the
+next ten minutes are dashboard steps or a booked meeting. Walking someone who already has a sandbox
+through sign-up teaches them in the first minute that this is not paying attention.
+
+The test is not "is this a question" but **"can I read the answer, and does it change what I do
+next?"** State you cannot read, that changes the path: ask it now. Preference: Step 4.
 
 **Be brief.** They may be on a side project at eleven at night, not running an enterprise
 evaluation. A wall of findings reads as intrusive rather than impressive, and prompts "how do you
@@ -78,9 +86,9 @@ not cover.
 
 ---
 
-## Step 1 — Read the repo, then tell them what you found
+## Step 1 — Say what is about to happen, then ask where they are
 
-No questions yet. Work out, from the code:
+**Read the repo first, and say none of it yet.** Work out, from the code:
 
 - Language, framework, package manager, and whether there is an existing HTTP client to reuse
 - How secrets are handled today (`.env`, a secrets manager, platform config) and whether `.env` is
@@ -92,27 +100,52 @@ No questions yet. Work out, from the code:
 - **Where scheduling belongs.** Find the actual place: the endpoint that advances a candidate, the
   handler that confirms a booking, the TODO where someone gave up. Cite it as `file.js:line`
 
-**Then say almost none of it.** You needed all that to do the work. They do not need to watch you
-do it.
+You need all of it later. **None of it is the opening line.**
 
-Two or three lines: what the app is, and the file and line where scheduling belongs. Nothing else.
-No table, no inventory of their dependencies, no list of what you opened. Switch silently to their
-vocabulary (see `references/vocabulary.md`) rather than announcing that you are going to.
+### Open with the plan
 
-Right:
+This is the first thing they ever see of Cronofy from inside their editor. Three or four lines, in
+this order:
 
-> Express app, candidates moving through interview stages. The manual bit is `candidates.js:49`.
+1. What you are about to do together: get them a sandbox with test calendars, create a real
+   interview, have them book it, then build whatever they want on top of that.
+2. Roughly how long the first part takes.
+3. Nothing else. Not what Cronofy is, not what a Scheduling Request is, and not what you found in
+   their repo.
 
-Wrong: the same content as six bullets with their framework version, their HTTP client, their
-gitignore status and their test setup. All true, all read correctly, and all of it spends their
-patience to prove something the one correct line number already proved.
+**Use their words without announcing that you read their code.** "We'll book a real interview
+against test calendars" and "Express app, candidates moving through interview stages" come out of
+the same read of the same files. The first is about them. The second is an audit report delivered
+to someone who did not ask for one, and it invites "how do you know that about me?" rather than
+"good, carry on". The file and line you found belongs in Step 4, where it is something they can act
+on. Switch silently to their vocabulary (`references/vocabulary.md`) rather than saying that you
+are going to.
 
 If they ask how you know something, answer plainly: which files you opened, that nothing left their
 machine, and that the plugin has no telemetry. Do not volunteer it unasked.
 
-**Then go straight to the sandbox.** Ask nothing here. Not whether they are evaluating or building
-for real, not how they want to work, not which integration shape they want. All of that is Step 4,
-once they have something working to answer from.
+### Then ask the one thing you cannot read
+
+> Have you got a Cronofy sandbox set up already, or starting from scratch?
+
+One question, asked alongside the plan rather than as a form. Their answer decides the next ten
+minutes:
+
+| They say | Go to |
+|---|---|
+| Starting from scratch | Step 2, from sign-up |
+| Got an account, no sandbox | Step 2, from **Create the Sandbox** |
+| Sandbox is ready | Step 2's credential collection only, then Step 3 |
+| Already integrated, adding a piece | Step 4. They need none of this |
+
+If they answer something not on that list — "I think a colleague set one up" — treat it as an
+account without a sandbox and let the dashboard settle it. Guessing wrong costs them a click;
+sending someone through sign-up who already has an account costs them five minutes and your
+credibility.
+
+**Everything else waits.** Not whether they are evaluating or building for real, not how they want
+to work, not which integration shape they want. All of that is Step 4, once there is something to
+answer from.
 
 The one thing you genuinely cannot read is how much explanation they want, and you do not need to
 ask that either. Read it from their behaviour, below. When it is unclear, explain more: someone who
@@ -160,12 +193,16 @@ Never make someone feel they turned up in the wrong place.
 The Sandbox is an Organizational Unit Cronofy creates, pre-populated with test members, Selection
 Rules and a Template, so everything can be built without connecting a real calendar.
 
+**Start where Step 1's answer put you.** Someone who already has a sandbox goes straight to *What
+you need back* and never sees the steps. Someone with an account but no sandbox starts at **Create
+the Sandbox**. Only someone starting from scratch gets the whole thing.
+
 **You cannot do this part.** It is a dashboard flow, roughly five minutes. Do not try to automate
 sign-up.
 
-Keep it to two or three lines: a sandbox is the first step, it takes about five minutes, here is
-the link. Then the steps from `references/sandbox.md` as a short numbered list. Do not explain what
-a Sandbox is or why it exists before they have asked.
+Step 1 already said a sandbox comes first, so do not announce it again. Give the link and the steps
+from `references/sandbox.md` as a short numbered list, and nothing else. Do not explain what a
+Sandbox is or why it exists before they have asked.
 
 What you need back: the **API host**, the Organizational Unit **access token** and the **client
 secret**. That is everything the booking needs. Do not collect the Embed keys here — nothing before
