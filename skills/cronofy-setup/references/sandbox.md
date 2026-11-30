@@ -13,22 +13,17 @@ Reference: <https://docs.cronofy.com/developers/getting-started/set-up-a-sandbox
 
 ## The steps
 
-Send them to <https://docs.cronofy.com/developers/getting-started/set-up-a-sandbox/>, which is
-maintained and carries screenshots. In outline: sign up, create an application (**not** an Internal
-Application — the page warns about it and it is still the usual wrong turn), create the Sandbox from
-the **Organizational Units** tab, set a callback URL, and look at the members. The Organizational
-Unit id is `hill_valley_futures_sandbox` and **Doc Brown** is the member the documentation uses as
-a host.
+**Step 1 of the skill has them, with the links.** Sign up, create an application, create a sandbox.
+<https://docs.cronofy.com/developers/getting-started/set-up-a-sandbox/> is the maintained version
+with screenshots, for anyone who wants to follow along on the page.
 
-Two things that page will not do, and you must:
+Two details worth having while you work: the Organizational Unit id is `hill_valley_futures_sandbox`,
+and **Doc Brown** is the member the documentation uses as a host.
 
-- **Ask which data center they chose at sign-up.** It is a one-time choice in the sign-up form, and
-  every API call afterwards needs the matching host. Nothing later reminds them.
-- **Ask for the values below.** The page shows where each one lives; it does not tell them to
-  collect them, and a developer who has finished the page still has nothing written down.
-
-For the callback URL, a request inspector or temporary webhook testing site is enough while
-developing. Swap it for their real endpoint once the build has a webhook route.
+**The callback URL is not part of this.** It is set on the same page, which makes it tempting to do
+while they are there, but nothing until the webhook piece needs it and a URL set now is a URL that
+points nowhere. Leave it until 5e, then a request inspector or temporary webhook testing site is
+enough while developing.
 
 ---
 

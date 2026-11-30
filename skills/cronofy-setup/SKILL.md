@@ -102,16 +102,39 @@ not cover.
 
 You need all of it later. **None of it is the opening line.**
 
-### Open with the plan
+### Open with the objective, then the steps
 
-This is the first thing they ever see of Cronofy from inside their editor. Three or four lines, in
-this order:
+This is the first thing they ever see of Cronofy from inside their editor.
 
-1. What you are about to do together: get them a sandbox with test calendars, create a real
-   interview, have them book it, then build whatever they want on top of that.
-2. Roughly how long the first part takes.
-3. Nothing else. Not what Cronofy is, not what a Scheduling Request is, and not what you found in
-   their repo.
+**Name what they are working towards: a first successful Scheduling Request.** One real meeting,
+created against their own sandbox, booked by them, landing in a calendar. That is the finish line
+for everything before Step 4, and saying it gives the dashboard clicking a point.
+
+**Do not estimate how long it takes.** "About five minutes" is a promise you cannot keep — it
+depends on whether they already have an account, which data center they pick, whether sign-up wants
+email confirmation — and when it takes twelve, the number is what they remember. Say what the steps
+are and let them see how short the list is.
+
+Then the three steps, **each one a link they can click**:
+
+1. **[Sign up as a Cronofy developer](https://app.cronofy.com/sign_up/developer)**
+2. **[Create an application](https://app.cronofy.com/oauth/applications/new)** — it represents their
+   product. Not an **Internal Application**, which is for using Cronofy inside their own company and
+   does not work with a sandbox. It is the usual wrong turn and it costs a restart
+3. **Create a sandbox** — on that application's page, **Organizational Units** → **Create sandbox**.
+   There is no direct link, because it lives under the application they just made. Their
+   applications are at <https://app.cronofy.com/oauth/applications>
+
+Both dashboard links redirect through sign-in and return to the right page afterwards, so they work
+whether or not they are signed in already. Checked 2026-11-30.
+
+**Those are the US data center.** Someone who picked another at sign-up has their dashboard on the
+host they are already signed in to. The per-region addresses are listed at
+<https://docs.cronofy.com/developers/temporal-grid/data-centers/>. Take theirs from the address bar
+rather than assembling one.
+
+Nothing else goes in the opening. Not what Cronofy is, not what a Scheduling Request is, and not
+what you found in their repo.
 
 **Use their words without announcing that you read their code.** "We'll book a real interview
 against test calendars" and "Express app, candidates moving through interview stages" come out of
@@ -126,22 +149,28 @@ machine, and that the plugin has no telemetry. Do not volunteer it unasked.
 
 ### Then ask the one thing you cannot read
 
-> Have you got a Cronofy sandbox set up already, or starting from scratch?
+> Are you already signed up as a Cronofy developer?
 
-One question, asked alongside the plan rather than as a form. Their answer decides the next ten
-minutes:
+One question, asked straight after the steps so it is obvious what it refers to. Ask about **being
+signed up**, not about having a sandbox: most people arriving here have never heard of an
+Organizational Unit, and a question whose terms they do not know gets a hesitant answer or none at
+all. Signed up or not is something anybody can answer instantly.
 
-| They say | Go to |
+| They say | Pick up at |
 |---|---|
-| Starting from scratch | Step 2, from sign-up |
-| Got an account, no sandbox | Step 2, from **Create the Sandbox** |
-| Sandbox is ready | Step 2's credential collection only, then Step 3 |
+| No, or not yet | The sign-up link |
+| Signed up, nothing else | Create an application |
+| Got an application | Create a sandbox |
+| Sandbox is ready | Step 2, the credentials |
 | Already integrated, adding a piece | Step 4. They need none of this |
 
-If they answer something not on that list — "I think a colleague set one up" — treat it as an
-account without a sandbox and let the dashboard settle it. Guessing wrong costs them a click;
-sending someone through sign-up who already has an account costs them five minutes and your
-credibility.
+They will often answer with more than you asked — "signed up ages ago, never made an app". Take it
+and skip ahead. If what they say is vague, start them one step earlier rather than one later:
+re-treading a step they have done costs a click, while sending someone through sign-up who already
+has an account costs them real time and tells them you are not listening.
+
+**This is phase one, and it ends when the sandbox exists.** Credentials are Step 2. Do not ask for
+a token while they are still clicking through the dashboard.
 
 **Everything else waits.** Not whether they are evaluating or building for real, not how they want
 to work, not which integration shape they want. All of that is Step 4, once there is something to
@@ -188,26 +217,22 @@ checkout in front of it.
 
 Never make someone feel they turned up in the wrong place.
 
-## Step 2 — Get them a Sandbox
+## Step 2 — Collect the credentials
+
+**Only once the sandbox exists.** Step 1 got them through the dashboard; this is the handover from
+their browser to their repo, and it is the first thing you ask them to do inside the project.
 
 The Sandbox is an Organizational Unit Cronofy creates, pre-populated with test members, Selection
-Rules and a Template, so everything can be built without connecting a real calendar.
+Rules and a Template, so everything can be built without connecting a real calendar. Say that only
+if they ask what they have just made.
 
-**Start where Step 1's answer put you.** Someone who already has a sandbox goes straight to *What
-you need back* and never sees the steps. Someone with an account but no sandbox starts at **Create
-the Sandbox**. Only someone starting from scratch gets the whole thing.
+What you need: the **API host**, the Organizational Unit **access token** and the **client secret**.
+`references/sandbox.md` has where each one lives. That is everything the booking needs, so do not
+collect the Embed keys here — nothing before Step 5 uses them, and asking for credentials you have
+no use for yet is the behaviour this whole flow is trying to avoid.
 
-**You cannot do this part.** It is a dashboard flow, roughly five minutes. Do not try to automate
-sign-up.
-
-Step 1 already said a sandbox comes first, so do not announce it again. Give the link and the steps
-from `references/sandbox.md` as a short numbered list, and nothing else. Do not explain what a
-Sandbox is or why it exists before they have asked.
-
-What you need back: the **API host**, the Organizational Unit **access token** and the **client
-secret**. That is everything the booking needs. Do not collect the Embed keys here — nothing before
-Step 5 uses them, and asking for credentials you have no use for yet is the behaviour this whole
-flow is trying to avoid.
+**Ask for the data center explicitly.** They chose it once, at sign-up, and nothing since has
+mentioned it. It is not written on the page they are looking at.
 
 ### Offer the paste form
 
