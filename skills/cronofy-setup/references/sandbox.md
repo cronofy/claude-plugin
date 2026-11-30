@@ -27,17 +27,17 @@ enough while developing.
 
 ---
 
-## What to collect
+## What to collect, and when
 
-Ask for these once, and have them stored safely before anything is pasted anywhere:
+Each value is collected by the step that needs it, never all at once:
 
-| Needed | Where it is | For |
-|---|---|---|
-| Data center | chosen at sign-up | every API call |
-| Organizational Unit access token | Hill Valley Futures page, under **API authorizations** | provisioning-free API calls |
-| Client secret | Application management | webhook HMAC verification |
-| Embed public key (`EMB_…`) | Hill Valley Futures page, under **Embed authorization** | only if using the Embed |
-| Embed secret (`ESK_…`) | same place | only if using the Embed |
+| Needed | Where it is | Collected | How |
+|---|---|---|---|
+| Organizational Unit access token | Hill Valley Futures page, under **API authorizations** | Step 2 | `credential-form.js` (default) |
+| Data center | Nowhere on screen | Step 2, detected | `detect-data-center.js` |
+| Client secret | The application's page | 5e, webhooks | `credential-form.js --fields secret` |
+| Embed public key (`EMB_…`) | Hill Valley Futures page, under **Embed authorization** | 5c, the Embed | `credential-form.js --fields embed` |
+| Embed secret (`ESK_…`) | Same place | 5c, the Embed | Same form |
 
 **Before they paste anything:** confirm the project's `.env` (or equivalent) is gitignored, and have
 them put the values there. Read from the environment. Never write a credential into a source file,
@@ -54,6 +54,12 @@ its API host, its dashboard host and its SDK identifier, which is more than a co
 What matters while you work: they are entirely separate instances, so a token from one returns `401`
 against another. That reads like an expired or malformed token and sends people down the wrong
 path. **Confirm the data center before debugging any auth failure.**
+
+`assets/detect-data-center.js` finds it from the token, so nobody has to remember. It calls
+`GET /v1/userinfo` (which accepts an Organizational Unit token, verified 2026-11-30) on the host in
+`.env` and then the six public hosts, and stops at the first that answers `200` or `Token Expired`.
+If none do, the token is most likely from an environment not on this list, which the next section
+covers.
 
 ### Environments that are not on this list
 

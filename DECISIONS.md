@@ -38,9 +38,21 @@ history has the detail behind each one.
 - **It names their project only where that's load-bearing.** Otherwise it uses their domain words,
   such as interview and candidate.
 - **It never asks whether someone is technical.** It reads that from how they behave.
+- **It uses the email it already has.** Claude Code usually knows the signed-in user's address, and
+  `git config user.email` is the fallback. It says where the invite is going as it sends it, so a
+  wrong address costs one reply instead of a question everyone has to answer.
 
 ## Credentials
 
+- **It asks for one credential to start: the access token.** The client secret waits for webhooks
+  and the Embed keys wait for the Embed, each collected by the same form when that step comes up. If
+  a token is already in `.env`, the form doesn't open at all.
+- **It works out the data center from the token.** Nobody remembers a one-off choice from a sign-up
+  form, and nothing on screen shows it. `detect-data-center.js` tries Cronofy's six public hosts and
+  stops at the first that recognizes the token.
+- **When no public data center recognizes the token, it asks for the hostname.** It never calls the
+  token rejected on that evidence. A token from an internal or pre-production environment looks
+  exactly like a rejected one to the public hosts, and it's a valid token.
 - **The plugin starts a local form and links to it.** Editing `.env` by hand stays available as a
   one-line alternative. Credentials never go in the chat.
 - **The form gets a sentence of introduction before the link.** A bare localhost URL asking for a
@@ -49,8 +61,17 @@ history has the detail behind each one.
   nothing written. Treating any exit as success meant carrying on with no credentials.
 - **The first API call confirms the credentials.** The form closing, or the developer saying they're
   done, can both be wrong about whether the values work.
-- **Only what's needed now is collected.** Embed keys wait until someone picks the Embed, and the
-  callback URL waits until webhooks.
+- **The callback URL waits until webhooks**, for the same reason as the client secret.
+
+## The first booking
+
+- **It happens in the conversation.** The plugin lists open times in the developer's own time zone
+  and books the one they pick, with Cronofy's booking page offered underneath. The guide names a chat
+  as a place to offer times, and it's the same call their own product would make. It uses the guide's
+  *Build your own booking page* calls earlier than the guide does, and the plugin says so when it
+  offers that step later.
+- **Every URL after the create call comes from the previous response.** Never built by hand, as the
+  guide asks, because the format can change. The same rule applies to any code handed over later.
 
 ## After the booking
 
@@ -82,8 +103,9 @@ Things the docs don't say, or that only showed up by running it.
 | `correlation_id` is an Embed attribute. Sent on an API-created Scheduling Request, it's accepted and has no effect, so store `scheduling_request_id` instead | `managed-scheduling-api.md`, Step 5c |
 | `event.duration` and `buffer` are echoed back on create. `minimum_notice` and `event.location` were not, with the shapes sent | `managed-scheduling-api.md`, Step 5b |
 | `simple_available_slots_url` takes `POST`. A `GET` returns `404`, which looks like the endpoint not existing. An earlier version of this file got that wrong | Step 5d, `managed-scheduling-api.md` |
-| `POST /v1/scheduling_requests/query` reads a request back by id. `slot_selection` reads `pending` before anyone has booked | Step 3b |
-| `/v1/userinfo` accepts an Organizational Unit token and returns `cronofy.type: organizational_unit` | Not used yet |
+| Booking a slot through `simple_select_slot_url` returns HTTP `202` with `result: accepted`, not `200`. Selecting again on a booked request returns `409` with `no_longer_possible` | Step 3c |
+| `POST /v1/scheduling_requests/query` reads a request back by ID. `slot_selection` goes from `pending` to `complete` once booked | Steps 3b and 3c |
+| `/v1/userinfo` accepts an Organizational Unit token and returns `cronofy.type: organizational_unit` | `detect-data-center.js` |
 | Organizational Unit tokens last 3600 seconds. An expired one returns `401` with `Token Expired - you must refresh your token`, which also confirms the host is right | `sandbox.md`, Step 3a |
 | No SDK covers managed scheduling | `libraries-and-components.md` |
 | The sign-up form asks for a data center, so later dashboard links depend on that choice | Step 1 |

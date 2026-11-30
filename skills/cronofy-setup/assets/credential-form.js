@@ -8,9 +8,13 @@
  * .env file in the working directory, and exits. Nothing is transmitted
  * anywhere: no outbound requests, no external assets, no telemetry.
  *
- *   node credential-form.js [--env path/to/.env] [--port 4747]
+ *   node credential-form.js [--fields token|secret|embed] [--env path/to/.env] [--port 4747]
  *
- * Exits 0 once saved, 1 on error, 2 if the user cancels or it times out.
+ * --fields picks what to ask for, comma-separated, so each credential is asked
+ * for at the step that needs it. Default: token. The data center is never asked
+ * for here; detect-data-center.js works it out from the token.
+ *
+ * Exits 0 once saved, 1 on error, 2 if it times out with nothing saved.
  */
 
 const http = require("http");
@@ -27,25 +31,31 @@ const ENV_PATH = path.resolve(argOf("--env", ".env"));
 const PORT = parseInt(argOf("--port", "4747"), 10);
 const TIMEOUT_MS = 15 * 60 * 1000;
 
-const HOSTS = [
-  ["api.cronofy.com", "United States"],
-  ["api-uk.cronofy.com", "United Kingdom"],
-  ["api-de.cronofy.com", "Germany"],
-  ["api-au.cronofy.com", "Australia"],
-  ["api-ca.cronofy.com", "Canada"],
-  ["api-sg.cronofy.com", "Singapore"],
-];
+const GROUPS = {
+  token: [
+    { key: "CRONOFY_ACCESS_TOKEN", label: "Access token",
+      hint: "Your Sandbox's page (Cronofy calls every Sandbox Hill Valley Futures), under “API authorizations”." },
+  ],
+  secret: [
+    { key: "CRONOFY_CLIENT_SECRET", label: "Client secret",
+      hint: "Your application's page. Used to check that webhooks really came from Cronofy." },
+  ],
+  embed: [
+    { key: "CRONOFY_EMBED_PUBLIC_KEY", label: "Embed public key",
+      hint: "Starts EMB_. Your Sandbox's page, under “Embed authorization”." },
+    { key: "CRONOFY_EMBED_SECRET", label: "Embed secret",
+      hint: "Starts ESK_. Same place." },
+  ],
+};
 
-const FIELDS = [
-  { key: "CRONOFY_ACCESS_TOKEN", label: "Access token", required: true,
-    hint: "Hill Valley Futures page, under “API authorizations”" },
-  { key: "CRONOFY_CLIENT_SECRET", label: "Client secret", required: false,
-    hint: "Application management. Needed for webhook verification." },
-  { key: "CRONOFY_EMBED_PUBLIC_KEY", label: "Embed public key", required: false,
-    hint: "Starts EMB_. Only if you’re using the Scheduler Embed." },
-  { key: "CRONOFY_EMBED_SECRET", label: "Embed secret", required: false,
-    hint: "Starts ESK_. Only if you’re using the Scheduler Embed." },
-];
+const requested = argOf("--fields", "token").split(",").map((s) => s.trim()).filter(Boolean);
+const unknown = requested.filter((g) => !GROUPS[g]);
+if (unknown.length) {
+  console.error("  Unknown --fields value: " + unknown.join(", ") +
+    ". Use any of: " + Object.keys(GROUPS).join(", "));
+  process.exit(1);
+}
+const FIELDS = requested.flatMap((g) => GROUPS[g]);
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -104,28 +114,20 @@ function gitignoreWarning() {
   }
 }
 
-/**
- * What is already in .env. Secret VALUES are never returned or rendered, only
- * which keys have one. The host is not a secret, so it comes back to pre-select.
- */
+/** Which keys already have a value. Values themselves are never returned or rendered. */
 function readExisting() {
   const set = new Set();
-  let host = null;
   let text = "";
   try {
     text = fs.readFileSync(ENV_PATH, "utf8");
   } catch (_) {
-    return { set, host };
+    return set;
   }
   for (const line of text.split("\n")) {
     const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)$/);
-    if (!m) continue;
-    const value = m[2].trim().replace(/^["']|["']$/g, "");
-    if (!value) continue;
-    if (m[1] === "CRONOFY_API_HOST") host = value;
-    else set.add(m[1]);
+    if (m && m[2].trim().replace(/^["']|["']$/g, "")) set.add(m[1]);
   }
-  return { set, host };
+  return set;
 }
 
 const page = (warning, existing) => `<!doctype html>
@@ -134,10 +136,10 @@ const page = (warning, existing) => `<!doctype html>
 <title>Cronofy credentials</title>
 <style>
   :root{--bg:#fff;--surface:#F5F2F1;--text:#1E2023;--text2:#71767B;--line:#D2D3D4;
-        --line2:#8F8F8F;--ink:#161A1E;--accent:#E1033E;--warn:#8A4500;--warnbg:#FFE8D4;
+        --line2:#8F8F8F;--ink:#161A1E;--warn:#8A4500;--warnbg:#FFE8D4;
         --ok:#00663F;--okbg:#E3F7EE}
   @media (prefers-color-scheme:dark){:root{--bg:#141719;--surface:#1C2023;--text:#F2F0EF;
-        --text2:#A3A8AC;--line:#2E3438;--line2:#515A60;--ink:#F2F0EF;--accent:#FF5278;
+        --text2:#A3A8AC;--line:#2E3438;--line2:#515A60;--ink:#F2F0EF;
         --warn:#FF9239;--warnbg:#3B1A00;--ok:#3ED590;--okbg:#10301F;color-scheme:dark}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 ui-sans-serif,
@@ -153,11 +155,10 @@ const page = (warning, existing) => `<!doctype html>
   label{display:block;margin:0 0 1.25rem}
   .lab{display:block;font-weight:500;font-size:.9375rem;margin-bottom:.125rem}
   .hint{display:block;color:var(--text2);font-size:.8125rem;margin-bottom:.375rem}
-  input,select{width:100%;font:inherit;font-size:.9375rem;padding:.5625rem .6875rem;
-        color:var(--text);background:var(--bg);border:1px solid var(--line2);border-radius:.5rem}
-  input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem}
-  input:focus,select:focus{outline:2px solid var(--line2);outline-offset:1px}
-  .opt{color:var(--text2);font-weight:400}
+  input{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem;
+        padding:.5625rem .6875rem;color:var(--text);background:var(--bg);
+        border:1px solid var(--line2);border-radius:.5rem}
+  input:focus{outline:2px solid var(--line2);outline-offset:1px}
   .kept{color:var(--ok);font-weight:400;font-size:.8125rem}
   button{font:inherit;font-weight:600;font-size:.9375rem;background:var(--ink);color:var(--bg);
          border:0;border-radius:.5rem;padding:.6875rem 1.25rem;cursor:pointer}
@@ -175,46 +176,20 @@ anywhere, including to Cronofy or Claude.</span></div>
 ${warning ? `<div class="warn"><strong>Check this first.</strong> ${esc(warning)}
 Add it before saving, or your credentials could end up in a commit.</div>` : ""}
 <form method="POST" action="/save">
-  <label><span class="lab">Data center</span>
-    <span class="hint">The one you chose at sign-up.</span>
-    <select name="CRONOFY_API_HOST" required>
-      ${HOSTS.map(([h, r]) => `<option value="${esc(h)}"${
-        existing.host === h ? " selected" : ""}>${esc(h)} &mdash; ${esc(r)}</option>`).join("")}
-      <option value="__other"${
-        existing.host && !HOSTS.some(([h]) => h === existing.host) ? " selected" : ""
-      }>Something else (internal or pre-production)</option>
-    </select></label>
-  <label id="otherwrap" style="display:${
-    existing.host && !HOSTS.some(([h]) => h === existing.host) ? "block" : "none"
-  }"><span class="lab">API hostname</span>
-    <span class="hint">For example <code>api-nonprod.example.com</code>. Hostname only.</span>
-    <input name="CRONOFY_API_HOST_OTHER" autocomplete="off" spellcheck="false"
-      value="${existing.host && !HOSTS.some(([h]) => h === existing.host) ? esc(existing.host) : ""}"></label>
   ${FIELDS.map((f) => {
-    const have = existing.set.has(f.key);
+    const have = existing.has(f.key);
     return `<label><span class="lab">${esc(f.label)}${
-      have ? ' <span class="kept">already set</span>'
-           : (f.required ? "" : ' <span class="opt">(optional)</span>')}</span>
-    <span class="hint">${have ? "Leave blank to keep the current value."
-                              : esc(f.hint)}</span>
-    <input name="${esc(f.key)}" ${f.required && !have ? "required" : ""} autocomplete="off"
+      have ? ' <span class="kept">already set</span>' : ""}</span>
+    <span class="hint">${have ? "Leave blank to keep the current value." : esc(f.hint)}</span>
+    <input name="${esc(f.key)}" ${have ? "" : "required"} autocomplete="off"
       spellcheck="false" autocapitalize="off"
       placeholder="${have ? "•".repeat(12) : ""}"></label>`;
   }).join("")}
   <button type="submit">Save to ${esc(path.basename(ENV_PATH))}</button>
 </form>
 <p class="alt">Prefer not to use a form? Close this and edit
-<code>${esc(path.basename(ENV_PATH))}</code> by hand &mdash; same result. The terminal is waiting
-either way.</p>
-<script>
-  var sel=document.querySelector('select[name=CRONOFY_API_HOST]');
-  var other=document.getElementById('otherwrap');
-  sel.addEventListener('change',function(){
-    var on=sel.value==='__other';
-    other.style.display=on?'block':'none';
-    other.querySelector('input').required=on;
-  });
-</script>
+<code>${esc(path.basename(ENV_PATH))}</code> by hand. Same result, and the terminal is waiting either
+way.</p>
 </div></body></html>`;
 
 const donePage = (keys) => `<!doctype html>
@@ -244,12 +219,6 @@ const server = http.createServer((req, res) => {
     req.on("end", () => {
       const parsed = new URLSearchParams(body);
       const values = {};
-
-      let host = (parsed.get("CRONOFY_API_HOST") || "").trim();
-      if (host === "__other") host = (parsed.get("CRONOFY_API_HOST_OTHER") || "").trim();
-      host = host.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
-      if (host) values.CRONOFY_API_HOST = host;
-
       for (const f of FIELDS) {
         const v = (parsed.get(f.key) || "").trim();
         if (v) values[f.key] = v;
@@ -270,7 +239,7 @@ const server = http.createServer((req, res) => {
       res.end(donePage(keys.length));
 
       console.log("\n  Saved to " + ENV_PATH);
-      console.log("  Keys set: " + keys.join(", "));
+      console.log("  Keys set: " + (keys.length ? keys.join(", ") : "none, existing values kept"));
       const warn = gitignoreWarning();
       if (warn) console.log("  WARNING: " + warn + " Add it before committing.");
       setTimeout(() => server.close(() => process.exit(0)), 250);
@@ -285,6 +254,7 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, "127.0.0.1", () => {
   console.log("\n  Paste your Cronofy credentials here:\n");
   console.log("      http://127.0.0.1:" + PORT + "\n");
+  console.log("  Asking for: " + FIELDS.map((f) => f.key).join(", "));
   console.log("  Local only. Writes to " + ENV_PATH + " and sends nothing anywhere.");
   console.log("  Prefer to edit the file yourself? Ctrl-C and do that instead.\n");
 });

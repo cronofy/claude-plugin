@@ -242,9 +242,13 @@ help getting the right person or the right checkout in front of it.
 
 Never make someone feel they turned up in the wrong place.
 
-## Step 2 – Collect the credentials
+## Step 2 – Collect the access token
 
 **Only once the sandbox exists.** This is the handover from their browser to their repo.
+
+**If `.env` already has a `CRONOFY_ACCESS_TOKEN`, skip the form.** Check that the key is there
+without reading the value out, run the data center detection below, and go to Step 3. Open the form
+only if detection says the token has expired or is missing.
 
 **Write it for someone who skipped Step 1.** Anyone who already had a sandbox came straight here,
 so they never watched the dashboard being walked through. To them "the Hill Valley Futures page" is
@@ -252,28 +256,27 @@ a name out of nowhere. Give every location in full, as if for the first time, an
 to a step they may not have read. This is the branch where orientation is missing, so it is the
 branch that needs the most of it.
 
-| Value | Where it is |
-|---|---|
-| **API host** | Nowhere on screen – ask them. It is the data center they chose once at sign-up, and nothing since has mentioned it |
-| **Access token** | The sandbox's own page, under **API authorizations**. Cronofy names every sandbox **Hill Valley Futures**, so say so: that is the page title they are looking for. It lasts **one hour**, so collect it when you are about to use it, not before a long detour |
-| **Client secret** | The application's page |
+**Ask for one thing: the access token.** It is on the Sandbox's own page, under **API
+authorizations**. Cronofy names every Sandbox **Hill Valley Futures**, so say so: that is the page
+title they are looking for. It lasts **one hour**, so collect it when you are about to use it, not
+before a long detour.
 
-That is everything the booking needs. Do not collect the Embed keys here – nothing before Step 5
-uses them, and asking for credentials you have no use for yet is the behavior this whole flow is
-trying to avoid.
+**Ask for nothing else yet.** Not the data center, which you detect. Not the client secret, which
+only webhook verification uses (5e). Not the Embed keys, which only the Embed uses (5c). Each one is
+collected by the step that needs it, through the same form. Asking for credentials you have no use
+for yet is the behavior this whole flow is trying to avoid.
 
 **Offer to build the link.** `/oauth/applications/{application_id}/organizational_units` lands
 directly on the sandbox page, so if they paste the address they are on or give you the application
 id, hand it back as a link. Same rule as Step 1: only ever from an id they gave you.
 
-**Give the variable names.** Anyone editing `.env` by hand has to call them something, and a near
-miss like `CRONOFY_HOST` does not fail here. It fails much later as an empty host and an
-unexplained error. These are what the paste form writes and what the rest of this skill reads:
+**Give the variable name.** Anyone editing `.env` by hand has to call it something, and a near miss
+like `CRONOFY_TOKEN` does not fail here. It fails later, as a missing token and an unexplained
+error. The form writes this, detection writes `CRONOFY_API_HOST` next to it, and the rest of this
+skill reads both:
 
 ```
-CRONOFY_API_HOST=
 CRONOFY_ACCESS_TOKEN=
-CRONOFY_CLIENT_SECRET=
 ```
 
 The Sandbox is an Organizational Unit Cronofy creates, pre-populated with test members, Selection
@@ -291,7 +294,8 @@ Start it in the background, from the repository root so that it finds the right 
 node "<skill base>/assets/credential-form.js"
 ```
 
-It prints a `127.0.0.1` URL.
+It asks for the access token only. Later steps reopen it with `--fields secret` (the client secret,
+for webhooks) or `--fields embed` (the two Embed keys). It prints a `127.0.0.1` URL.
 
 **Introduce it before you give them the link.** They have never seen this form, did not ask for one,
 and a bare `127.0.0.1` address asking for an access token is the exact shape of the thing people are
@@ -318,17 +322,44 @@ The form writes the values into `.env`, warns if `.env` is not gitignored, and c
 form that keeps reopening is worse than one that waits. Say it has closed, that nothing was saved,
 and that you will reopen it whenever they come back. Then stop.
 
-It takes `--env <path>` if the file is somewhere else, and `--port` if 4747 is busy. It accepts an
-internal or pre-production hostname, so it does not force one of the six public data centers.
+It takes `--env <path>` if the file is somewhere else, and `--port` if 4747 is busy.
 
 **Mention the alternative in one clause, not as a choice to weigh.** "Or edit `.env` yourself if
 you'd rather" is enough. Anyone already reaching for their editor will close the tab, and everyone
 else has a link to click instead of a decision to make. Never ask for credentials in the chat.
 
-**Which API host.** Usually one of six public data centers, which are entirely separate instances,
-so a wrong one produces confusing 401s. It may also be an internal or pre-production environment
-that appears in no documentation. Take the hostname from them, and **never guess or pattern-match
-one – a token sent to a guessed host is a leaked token.**
+### Detect the data center
+
+**Do not ask which data center they picked.** Nothing on screen shows it, and nobody remembers a
+one-off choice from a sign-up form. As soon as the token is saved, run this from the repository
+root:
+
+```bash
+node "<skill base>/assets/detect-data-center.js"
+```
+
+It tries the host already in `.env`, if there is one, then Cronofy's six documented public data
+centers in turn, stops at the first that recognizes the token, and writes `CRONOFY_API_HOST`. It
+reads the token from `.env` and never prints it. Then say which one in a short sentence and move on.
+
+| Code | What happened | What to do |
+|---|---|---|
+| `0` | Found, token works | Name the data center in one line, then Step 3 |
+| `4` | Found, but the token has expired | The host is saved. Reopen the form for a fresh token |
+| `5` | None of the six public data centers recognized it | Ask for their API hostname and rerun with `--host <hostname>` |
+| `3` | No token in `.env` | The form did not save one. Reopen it |
+
+**Exit `5` is a question, not a verdict.** A token from an internal or pre-production environment
+looks exactly like a rejected one to the six public hosts, and it is a perfectly good token. Never
+tell someone their token was rejected on that evidence. Ask where their dashboard lives instead; the
+hostname is not a secret, so asking in the chat is fine.
+
+**Only the six documented hosts, and any hostname the developer gives you.** The script holds the
+first and takes the second through `--host`. **Never guess or derive one by pattern.** A token sent
+to a guessed host is a leaked token.
+
+A `Token Expired` answer counts as found, because only the instance that issued a token can know it
+has expired.
 
 **Handling credentials.** Have them put the values in the project's `.env` (or whatever it already
 uses) and confirm it is gitignored first. Read them from the environment. Never write a token into a
@@ -339,9 +370,9 @@ source file, a test fixture, a commit, or your own reply.
 Endpoint, payload and response detail: `references/managed-scheduling-api.md`. Use it exactly. Never
 invent an endpoint, field or header, and never guess a documentation URL.
 
-**3a. Reach the Sandbox.** Before any application code, confirm the token and host work: list the
-Organizational Unit's members. This catches a wrong data center or stale token immediately, rather
-than much later as a confusing failure.
+**3a. Find a host.** List the Organizational Unit's members; a member's `sub` is what the request
+takes as its host. Detection has already proven the token and the data center, so a failure here is
+new information rather than a setup problem to re-check.
 
 **Print the body, not just the status.** A `401` here is ambiguous between an expired token and the
 wrong data center, and the body says which in plain English – `Token Expired - you must refresh
@@ -352,16 +383,18 @@ center that was never wrong. `references/sandbox.md` has both cases.
 this call is what proves the values are usable. Someone can believe they have pasted their credentials
 and be wrong, or be working from a token that has since expired. Run the check and let it answer.
 
-**3b. Create a Scheduling Request and book it.** One request, a Sandbox member as host, their own
-email as recipient. Check a `primary_select_url` comes back, then **have them open it and book a
-time.**
+**3b. Create a Scheduling Request.** One request, a Sandbox member as host, their own email as
+recipient.
 
-This is the moment the whole thing becomes real: a meeting they can see, with no scheduling UI
-written and nothing chosen or configured. Do not rush past it or bundle it into a larger step.
+**Use the email you already have. Do not ask for it.** Claude Code usually knows the signed-in
+user's email. If it does not, use `git config user.email` from their repository, and ask only if
+neither exists. Say where the invite is going in the same message that sends it, so a wrong address
+costs them one reply rather than a question up front. Never take an address from anywhere else: not
+a git log, not someone else's commits, not the code.
 
-Creating a request **sends an invitation email**. Ask before the first one, and use the address they
-give you rather than one you inferred. For runs where nobody needs to receive anything, pass
-`disable_email_notifications: true`.
+Creating a request also **sends Cronofy's own email** with a link to its booking page. Say so in one
+clause, because they are about to book in the conversation instead and a second email asking them
+to pick a time is confusing without warning.
 
 **Check the response against what you sent.** Undocumented fields return `200` and are silently
 dropped.
@@ -371,9 +404,34 @@ this request afterwards. `POST /v1/scheduling_requests/query` reads it back by t
 `references/managed-scheduling-api.md`). Hold it in the conversation, and say that their code will
 need to store it against their own record for the same reason.
 
-**Then wait, and check rather than assume.** Booking is theirs to do, and the next step depends on
-it having happened. When they say they have booked, query the request: `slot_selection` reads
-`pending` until a time has been chosen. Do not move on to Step 4 on an assumption.
+**3c. Book it in the conversation.** This is the moment the whole thing becomes real: a meeting
+booked into a calendar, with no scheduling UI written and nothing configured. Do not rush past it
+or bundle it into a larger step.
+
+1. **`POST`** to `integration_operations.simple_available_slots_url` from the create response, with
+   the access token and no body. A `GET` returns `404`, which looks like the endpoint not existing.
+2. Show the `suggested_slots` (usually five, spread across days) as a numbered list, **converted to
+   their local time zone**; Cronofy returns UTC. Put Cronofy's booking page, `primary_select_url`,
+   on one line underneath for anyone who would rather pick there.
+3. When they choose, `POST` `{ "start": "<that slot's start>" }` to the `simple_select_slot_url` from
+   the slots response.
+4. **Read `result`, not the status code.** A successful booking came back as HTTP `202` with
+   `result: accepted` (verified 2026-11-30), so a check for `200` calls a booking a failure.
+   `accepted` means the event reaches the calendars and their inbox moments later. `not_possible`
+   with `slot_unavailable` comes with a fresh list and a new select URL: show the new list.
+   `no_longer_possible` means the request is already booked or cancelled.
+5. Query the request to confirm it. `slot_selection` goes from `pending` to `complete`.
+
+If they pick on Cronofy's page instead, wait until they say they have, then query the same way. Do
+not move on to Step 4 on an assumption.
+
+**Follow every URL exactly as Cronofy returns it.** After the create call, each URL comes from the
+previous response. Never build one or rely on its format, which the guide says can change. Hold any
+code you later hand them to the same rule.
+
+This uses the calls from the guide's *Build your own booking page* page, earlier than the guide gets
+to them. The guide names a chat as a place to offer times, and booking without leaving their editor
+is the same call their own product would make. Say so in Step 4, so the guide still lines up.
 
 ## Step 4 – Now ask what they want
 
@@ -386,16 +444,16 @@ Offer four things, one line each:
 > - **Use Selection Rules and Templates** – let Cronofy choose the host, or create requests from a
 >   meeting type set up in advance
 > - **Create a request with the Embed** – let your users schedule from inside your product
-> - **Build your own booking page** – offer the times in your application instead of sending people
->   to Cronofy's
+> - **Build your own booking page** – put the times you just picked from into your own product
 >
 > Or tell me what you actually want to do with this.
 
 The middle three are the remaining cards on
 <https://docs.cronofy.com/developers/getting-started/>. Steps 2 and 3 of this skill are the first
-two, *Set up a Sandbox* and *Create a request with the API*. **Keep the guide's names.** Someone who
-leaves the chat and reads the documentation should recognize what they already did, and find the
-page for what they picked.
+two, *Set up a Sandbox* and *Create a request with the API*, and the booking they just made used the
+calls from the fourth, *Build your own booking page*. Say that in a clause when offering it, so the
+guide still lines up. **Keep the guide's names.** Someone who leaves the chat and reads the
+documentation should recognize what they already did, and find the page for what they picked.
 
 **The open one is not padding.** It is where "wire it into our product", "what happens when someone
 cancels" and "how does this work across 500 customers" come from, and those are the answers worth
@@ -500,8 +558,8 @@ their system doing it automatically. Their server signs a short-lived Embed Toke
 (`cronofy-scheduler-embed`) is a web component that drops into their page, so they write almost no
 scheduling UI.
 
-This needs the Embed **public key** and **secret**, which Step 2 deliberately did not collect. Send
-them back to the dashboard for those two values.
+This needs the Embed **public key** and **secret**, which Step 2 deliberately did not collect. Reopen
+the form with `--fields embed`; both are on the Sandbox's page under **Embed authorization**.
 
 It is also the only path where `correlation-id` does anything. It is an Embed attribute, not an API
 parameter, which is why it shows up in webhooks as `metadata.scheduler.correlation_id`. On the API
@@ -509,17 +567,18 @@ path it returns `200` and is silently ignored.
 
 Guide: <https://docs.cronofy.com/developers/getting-started/first-embed-request/>
 
-**5d. Build your own booking page.** The times appear in their application instead of on Cronofy's
-page, or in a chat. Call `integration_operations.simple_available_slots_url` with **`POST`** and the
-same access token, then `POST` the chosen `start` to the `simple_select_slot_url` it returns. A `GET`
-returns `404`, which looks like the endpoint not existing. Use the URLs exactly as Cronofy returns
-them, never built by hand, and render the times with UI Elements rather than a hand-built picker.
-Detail, results and the slot-gone case: `references/managed-scheduling-api.md`.
+**5d. Build your own booking page.** They have already used these calls in 3c. This is putting the
+same thing into their product: the times in their own page instead of the conversation. Call
+`integration_operations.simple_available_slots_url` with **`POST`**, then `POST` the chosen `start`
+to the `simple_select_slot_url` it returns, following both URLs exactly as Cronofy returns them.
+Render the times with UI Elements rather than a hand-built picker, and handle `slot_unavailable` by
+showing the fresh list it comes back with. Detail: `references/managed-scheduling-api.md`.
 
 Guide: <https://docs.cronofy.com/developers/getting-started/headless-selection/>
 
-**5e. Webhook verification, then the endpoint.** Write the signature verification first and test it
-on its own. It is pure computation with a published test vector, so it can be proven correct before
+**5e. Webhook verification, then the endpoint.** Verification needs the **client secret**, which
+Step 2 deliberately did not collect: reopen the form with `--fields secret`. It is on the
+application's page. Write the signature verification first and test it on its own. It is pure computation with a published test vector, so it can be proven correct before
 anything is mounted, and it is the piece most likely to be written wrong. **The trap is that a naive
 implementation passes the published vector and then fails on every real webhook** – the rules, the
 vector and the trap are in `references/managed-scheduling-api.md`. Run the test and show passing

@@ -42,10 +42,12 @@ the calls for you and checks that each step worked.
 
 1. **Gets you a Sandbox.** Three dashboard steps, each one a link: sign up, create an application,
    create a Sandbox. If you've done some of them already, it picks up where you are.
-2. **Collects your credentials.** It opens a small form on your own machine that writes them
-   straight into your gitignored `.env`. You can edit the file yourself instead.
-3. **Gets a meeting booked.** It creates a real Scheduling Request against your Sandbox and sends
-   you the booking link. No code written, nothing configured.
+2. **Asks for one credential.** Your Sandbox's access token, through a small form on your own
+   machine that writes it straight into your gitignored `.env`. You can edit the file yourself
+   instead. It works out which data center you're on by itself.
+3. **Books a meeting in the conversation.** It creates a real Scheduling Request against your
+   Sandbox, shows you open times in your own time zone and books the one you pick. The invite lands
+   in your inbox. No code written, nothing configured.
 4. **Then asks what you want next.** Invite a colleague and book against each other, use Selection
    Rules and Templates, create a request with the Embed, or build your own booking page. Those are
    the guide's own next steps. Or stop there, which is a good outcome too.
