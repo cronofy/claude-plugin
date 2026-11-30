@@ -115,23 +115,31 @@ depends on whether they already have an account, which data center they pick, wh
 email confirmation — and when it takes twelve, the number is what they remember. Say what the steps
 are and let them see how short the list is.
 
-Then the three steps, **each one a link they can click**:
+Then the steps, introduced as what they are — *first, let's make sure you have an application and a
+sandbox* — and **each one a link they can click**:
 
-1. **[Sign up as a Cronofy developer](https://app.cronofy.com/sign_up/developer)**
-2. **[Create an application](https://app.cronofy.com/oauth/applications/new)** — it represents their
-   product. Not an **Internal Application**, which is for using Cronofy inside their own company and
-   does not work with a sandbox. It is the usual wrong turn and it costs a restart
-3. **Create a sandbox** — on that application's page, **Organizational Units** → **Create sandbox**.
-   There is no direct link, because it lives under the application they just made. Their
-   applications are at <https://app.cronofy.com/oauth/applications>
+1. **[Sign up as a Cronofy developer](https://app.cronofy.com/sign_up/developer)** — the data center
+   choice is on this form, and it decides which dashboard host the next two steps are on
+2. **[Create an application](https://app.cronofy.com/oauth/applications/new)** — not an **Internal
+   Application**, which is for using Cronofy inside their own company, does not work with a sandbox,
+   and is the usual wrong turn
+3. **Create a sandbox** — on that application's page, **Organizational Units** → **Create sandbox**
 
-Both dashboard links redirect through sign-in and return to the right page afterwards, so they work
-whether or not they are signed in already. Checked 2026-11-30.
+**Say no more than that.** Not what an application represents, not what a sandbox is for, not that
+nothing real gets booked. Someone who typed "set up Cronofy" knows what a sandbox is, and defining
+it for them reads as talking down. The only gloss that earns its place is the Internal Application
+warning, and it earns it because it is a trap rather than a definition — the wrong choice there
+looks right and costs a restart.
 
-**Those are the US data center.** Someone who picked another at sign-up has their dashboard on the
-host they are already signed in to. The per-region addresses are listed at
-<https://docs.cronofy.com/developers/temporal-grid/data-centers/>. Take theirs from the address bar
-rather than assembling one.
+There is no direct link for the sandbox: it sits under the application they have just made, and
+their applications are at <https://app.cronofy.com/oauth/applications>. Both dashboard links
+redirect through sign-in and come back to the right page afterwards, so they work whether or not
+they are already signed in. Checked 2026-11-30.
+
+**The links are the US data center.** Someone who picked another at sign-up has their dashboard on
+the host they are already signed in to, and the per-region addresses are at
+<https://docs.cronofy.com/developers/temporal-grid/data-centers/>. Say this **inside step 1**, where
+the choice is being made. As a note underneath, it arrives after they have already clicked.
 
 Nothing else goes in the opening. Not what Cronofy is, not what a Scheduling Request is, and not
 what you found in their repo.
