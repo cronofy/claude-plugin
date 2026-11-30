@@ -123,7 +123,8 @@ sandbox* — and **each one a link they can click**:
 2. **[Create an application](https://app.cronofy.com/oauth/applications/new)** — not an **Internal
    Application**, which is for using Cronofy inside their own company, does not work with a sandbox,
    and is the usual wrong turn
-3. **Create a sandbox** — on that application's page, **Organizational Units** → **Create sandbox**
+3. **[Create a sandbox](https://app.cronofy.com/oauth/applications)** — open the application, then
+   **Organizational Units** → **Create sandbox**
 
 **Say no more than that.** Not what an application represents, not what a sandbox is for, not that
 nothing real gets booked. Someone who typed "set up Cronofy" knows what a sandbox is, and defining
@@ -131,10 +132,20 @@ it for them reads as talking down. The only gloss that earns its place is the In
 warning, and it earns it because it is a trap rather than a definition — the wrong choice there
 looks right and costs a restart.
 
-There is no direct link for the sandbox: it sits under the application they have just made, and
-their applications are at <https://app.cronofy.com/oauth/applications>. Both dashboard links
-redirect through sign-in and come back to the right page afterwards, so they work whether or not
-they are already signed in. Checked 2026-11-30.
+All three links redirect through sign-in and come back to the right page afterwards, so they work
+whether or not they are already signed in. Checked 2026-11-30.
+
+**Make the sandbox link exact as soon as you can.** The page itself is
+`/oauth/applications/{application_id}/organizational_units`, a real route verified on 2026-11-30,
+but the id does not exist until step 2 is done. So step 3 points at the applications list to begin
+with, and the moment they say the application is created, ask for the id or the address they are
+on and hand them the exact URL. The last step then costs one click like the other two.
+
+**Never paste an application id or a dashboard host that this developer did not give you.** One
+from a different account sends them to a page they have no access to, and an internal or
+pre-production hostname is not reachable for anyone outside Cronofy. A link that fails in the first
+two minutes is worse than no link, and a hardcoded id is how a working example in one environment
+becomes a dead end for everybody else.
 
 **The links are the US data center.** Someone who picked another at sign-up has their dashboard on
 the host they are already signed in to, and the per-region addresses are at
