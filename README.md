@@ -65,6 +65,12 @@ secret, which go in your gitignored `.env` and are read from the environment.
 - Claude Code
 - A repository for the application you're adding scheduling to
 
+## Trying it out
+
+This is an early trial and we're collecting feedback. [TESTING.md](TESTING.md) walks through it in
+about 20 minutes, including a [fake ATS](https://github.com/Jessicalive/brightpath-ats) to test
+against if you don't have a suitable project to hand.
+
 ## Early access
 
 Provisioning Managed Organizational Units and adding members are in Cronofy's early access program
