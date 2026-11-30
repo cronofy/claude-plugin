@@ -1,10 +1,10 @@
 ---
 name: cronofy-setup
 description: >
-  Add Cronofy scheduling to the application in this repository, working in the developer's own
-  codebase: get them to a real booked meeting against a live Sandbox first, then build only the
-  pieces they ask for, out of Cronofy's own SDKs and UI components rather than hand-rolled
-  scheduling code. Use whenever someone wants to add scheduling, interview booking, appointment
+  Walk a developer through Cronofy's getting-started guide inside their own repository: get them to
+  a real booked meeting against a live Sandbox first, then take whichever of the guide's next steps
+  they pick, using Cronofy's own SDKs and components rather than hand-rolled scheduling code. Use
+  whenever someone wants to add scheduling, interview booking, appointment
   booking or meeting coordination to their product with Cronofy — "set up Cronofy", "add Cronofy to
   my app", "integrate Cronofy", "get started with Cronofy", "add interview scheduling", "book
   meetings from my app", "connect my users' calendars". Also use when an existing Cronofy
@@ -14,16 +14,25 @@ description: >
 
 # Set up Cronofy
 
-Your job is to leave the developer with a working Cronofy integration in **their** repository, built
-out of Cronofy's own libraries and components, and tested against a real Sandbox before you call
-anything done.
+This skill is <https://docs.cronofy.com/developers/getting-started/> as a conversation. Same path,
+same names, same order. The guide takes a developer from the model to a booked meeting against a
+Sandbox; your job is to get them through it faster than reading would, and to catch what a page
+cannot.
 
 Two things make this different from reading the documentation to them:
 
 - **You can see their codebase.** Do not ask what you can read. Their language, framework, HTTP
-  client, secret handling, route layout and test setup are all discoverable.
-- **You can run things.** Every step below has a check you can actually execute. Do not hand over
-  code you have not exercised.
+  client, secret handling, route layout and test setup are all discoverable, and the guide's
+  examples can use their words instead of Doc and Marty.
+- **You can run things.** Every step below has a check you can actually execute. You make the calls
+  and read the responses, so a wrong data center surfaces immediately rather than as a copied
+  `curl` returning 401 with no explanation.
+
+**What this is not.** It does not write their integration for them. Each page of the guide ends with
+a line about where a request belongs in their product, and that is the right altitude: name the
+line, hand them tested code for the parts that are easy to get wrong and identical everywhere, and
+stop at their door. Which controller, their error handling, their job queue — those are theirs, and
+they are better at them than you are after ninety seconds of reading their repo.
 
 ## Get them to value, not to impress them
 
@@ -250,9 +259,9 @@ Then take whatever they said and find it here:
 | Let Cronofy choose the host, or reuse a meeting type | 5b |
 | Their users scheduling from inside their product | 5c |
 | The times on their own page, not Cronofy's | 5d |
-| Wire it into their code | 5e |
-| Tell me when someone books or cancels | 5f |
-| One sandbox per customer, for production | 5g |
+| Tell me when someone books or cancels | 5e |
+| One sandbox per customer, for production | 5f |
+| Wire it into their product | Not a build step. See below |
 | Conferencing, transcription, calendars and availability | Not this skill. Point at <https://docs.cronofy.com/developers/getting-started/> and say plainly that it is a different part of the product |
 | Nothing yet, they have seen enough | Step 6, cleanly |
 
@@ -260,9 +269,34 @@ Then take whatever they said and find it here:
 has learned exactly what they came to learn. Do not sell them the rest.
 
 Come back to this question after each piece. Finish one, show it working, ask again — and drop the
-two concrete offers once they have outgrown them.
+named offers once they have outgrown them.
+
+### When they ask you to wire it in
+
+Every page of the guide ends with a line about where a request belongs in their product: *"Create
+the request automatically when a candidate moves to an interview stage, and include the booking link
+in the message your product sends them."* That line is the whole of the guide's integration advice,
+and it is the right amount.
+
+Your version of it is better, because you read the repo and can name the place:
+
+> In BrightPath that's `candidates.js:49`, where `advance` currently returns `scheduling: "manual"`.
+> That call goes there.
+
+Then **hand them a small client for the calls and stop.** The request bodies, the host lookup, the
+data center, the fields that look valid and are silently dropped — those are identical in every
+codebase and easy to get wrong, so write them and test them. Their controller, their error handling,
+their retries and their job queue are not, and they know them better than you do.
+
+If they want more than that, follow their lead. **Do not offer to restructure code they have not
+asked you to touch.**
 
 ## Step 5 — Build the piece they picked
+
+5b, 5c and 5d each have a page in the guide, linked at the end of the piece. Open it rather than
+working from memory: the pages carry the exact request bodies, and they are maintained. **5a is the
+only thing here the guide does not cover** — it is in because watching two real people book against
+each other convinces in a way a solo test does not.
 
 **5a. Invite a colleague.** Two versions, and the gap between them matters:
 
@@ -332,11 +366,7 @@ improvising around it.
 
 Guide: <https://docs.cronofy.com/developers/getting-started/headless-selection/>
 
-**5e. Wire it into their code.** The real integration, against their models, their customer id,
-their error handling, their config. It goes at the line you named in Step 1. Reuse what the repo
-already does rather than introducing a second way of making HTTP calls or reading config.
-
-**5f. Webhook verification, then the endpoint.** Write the signature verification first and test it
+**5e. Webhook verification, then the endpoint.** Write the signature verification first and test it
 on its own. It is pure computation with a published test vector, so it can be proven correct before
 anything is mounted, and it is the piece most likely to be written wrong. **The trap is that a naive
 implementation passes the published vector and then fails on every real webhook** — the rules, the
@@ -344,7 +374,7 @@ vector and the trap are in `references/managed-scheduling-api.md`. Run the test 
 output. Then mount it where their routes live, point the callback URL at it, and confirm a real
 webhook arrives and verifies.
 
-**5g. Provisioning, for production.** Their application provisions one Organizational Unit per
+**5f. Provisioning, for production.** Their application provisions one Organizational Unit per
 customer, against the tenant model you found in Step 1. This is **early access** and must be enabled
 for their organization first. Everything else can be built in the Sandbox meanwhile.
 
@@ -354,6 +384,8 @@ for their organization first. Everything else can be built in the Sandbox meanwh
 - What is Sandbox-only and what changes for production
 - Anything you could not verify, and why
 - The next piece worth adding, if there is one
+- Where to carry on without you: <https://docs.cronofy.com/developers/getting-started/>, which is
+  the path they just walked, so the pages will look familiar
 
 ---
 

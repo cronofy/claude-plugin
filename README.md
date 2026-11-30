@@ -27,8 +27,9 @@ means restarting it before the plugin loads.
 
 ## What it does
 
-It gets you to a working booking before it asks you anything, and runs a real check at each step
-rather than handing you code it hasn't exercised.
+It's [the getting-started guide](https://docs.cronofy.com/developers/getting-started/) as a
+conversation. Same path, same names, same order — except it reads your repo, makes the calls for
+you, and checks each step actually worked.
 
 1. **Reads your repo.** Your stack, how you handle secrets, where your routes live, and the place
    scheduling actually belongs. You get two lines back, not an inventory.
@@ -36,10 +37,10 @@ rather than handing you code it hasn't exercised.
    connecting a real calendar.
 3. **Gets a meeting booked.** A real Scheduling Request against your Sandbox, and a booking page you
    open and book yourself. No code written, nothing configured.
-4. **Then asks what you want next.** Invite a colleague and book against each other, let Cronofy
-   choose the host, move the booking inside your own product, wire it into your code — or stop,
-   which is a perfectly good answer.
-5. **Builds that one piece**, checks it against the Sandbox, and asks again.
+4. **Then asks what you want next.** Invite a colleague and book against each other, use Selection
+   Rules and Templates, create a request with the Embed, build your own booking page — the guide's
+   own next steps. Or stop, which is a perfectly good answer.
+5. **Does that one piece**, checks it against the Sandbox, and asks again.
 
 ## What it won't do
 
@@ -48,6 +49,9 @@ rather than handing you code it hasn't exercised.
   handling, which the SDKs already cover.
 - **Invent an endpoint.** Everything comes from a bundled reference. Where that reference doesn't
   cover something, it says so and links the API reference rather than guessing.
+- **Write your integration for you.** It names the line where the call belongs and gives you tested
+  code for the parts that are identical in every codebase and easy to get wrong. Your controller,
+  your error handling and your job queue are yours.
 - **Commit anything**, or write a credential into your repo.
 - **Create your account.** Sign-up and creating an application are dashboard steps. It gives you the
   exact sequence and waits.

@@ -1,7 +1,7 @@
 {
   "name": "cronofy-setup",
-  "version": "0.7.0",
-  "description": "Add Cronofy scheduling to your application. Gets you to a real booked meeting against a live Sandbox in minutes, then builds only the pieces you ask for, out of Cronofy's own SDKs and UI components.",
+  "version": "0.8.0",
+  "description": "Cronofy's getting-started guide as a conversation. Reads your repo, gets you to a real booked meeting against a live Sandbox, then takes whichever of the guide's next steps you pick.",
   "author": { "name": "Cronofy", "email": "support@cronofy.com" },
   "homepage": "https://docs.cronofy.com/developers/getting-started/",
   "repository": "https://github.com/cronofy/claude-plugin",
