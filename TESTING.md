@@ -21,9 +21,8 @@ claude plugin marketplace add Jessicalive/claude-plugin && claude plugin install
 Run this **before** starting Claude Code. If you install from inside a running session you'll need
 to restart it.
 
-> If this fails with something about SSH or permissions, stop and tell us. It clones over SSH, and
-> we don't yet know how it behaves without GitHub SSH keys set up. That's one of the things we're
-> trying to find out.
+> If you see `SSH clone failed, retrying with HTTPS`, that's normal and it carries on by itself.
+> You don't need GitHub SSH keys set up.
 
 ## 2. Get something to test it on
 
