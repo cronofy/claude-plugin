@@ -27,18 +27,19 @@ means restarting it before the plugin loads.
 
 ## What it does
 
-It works through the integration in order, and runs a real check at each step rather than handing
-you code it hasn't exercised.
+It gets you to a working booking before it asks you anything, and runs a real check at each step
+rather than handing you code it hasn't exercised.
 
-1. **Reads your repo.** Your stack, how you handle secrets, where your routes live, what a customer
-   is in your schema, and the place scheduling actually belongs.
-2. **Writes and tests your webhook signature verification.** No account needed. This is the piece
-   most often written wrong, and it can be proven correct before you sign up for anything.
-3. **Picks the integration shape with you.** Whether your users create meetings from inside your
-   product, or your system creates them automatically, and where the recipient picks a time.
-4. **Walks you through getting a Sandbox**, so you can build against test members without
+1. **Reads your repo.** Your stack, how you handle secrets, where your routes live, and the place
+   scheduling actually belongs. You get two lines back, not an inventory.
+2. **Walks you through getting a Sandbox**, so you can build against test members without
    connecting a real calendar.
-5. **Builds it into your code**, one piece at a time, checking each against the Sandbox.
+3. **Gets a meeting booked.** A real Scheduling Request against your Sandbox, and a booking page you
+   open and book yourself. No code written, nothing configured.
+4. **Then asks what you want next.** Invite a colleague and book against each other, let Cronofy
+   choose the host, move the booking inside your own product, wire it into your code — or stop,
+   which is a perfectly good answer.
+5. **Builds that one piece**, checks it against the Sandbox, and asks again.
 
 ## What it won't do
 

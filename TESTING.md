@@ -58,8 +58,8 @@ Then type:
 set up Cronofy
 ```
 
-Follow it from there. It will ask you one question near the start and should do most of the talking
-after that.
+Follow it from there. It shouldn't ask you anything until you've got a meeting booked, which should
+take about ten minutes. If it asks you to make a decision before that, that's worth telling us.
 
 ---
 

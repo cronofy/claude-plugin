@@ -185,6 +185,32 @@ All optional unless stated. Full list:
 | `buffer.before` / `buffer.after` | Padding around the booked event |
 | `tags` | Dashboard filtering and booking limits, as above |
 
+### Which of these the response confirms — tested 2026-11-30
+
+Against a live nonprod environment, with a baseline request for comparison:
+
+| Sent | Came back |
+|---|---|
+| `event.duration: { "minutes": 45 }` | top-level `duration: { "minutes": 45 }` (baseline: 30, confirming the documented default) |
+| `buffer: { "before": …, "after": … }` | top-level `buffer`, echoed intact |
+| `minimum_notice: { "minutes": N }` | **absent from the response** |
+| `event.location: { "description": … }` | **absent** — `event` came back holding only `summary` |
+
+So the response is a reliable witness for this family of fields: when a setting applies, it is
+echoed. **Do not tell a developer that `minimum_notice` or `event.location` works.** These references
+document neither shape, so the failure may be a wrong shape rather than an ignored field, and the
+response cannot tell you which. Check
+<https://docs.cronofy.com/api-reference/managed-scheduling/scheduling-requests/create/> and send what
+it specifies, or route the request to a Template instead.
+
+Defaults that should hold for every booking belong in Templates and Selection Rules, not in
+parameters repeated on each request.
+
+`integration_operations.simple_available_slots_url` returned `404` to a plain `GET`, with and
+without the access token, body empty. It is not a fetch-and-parse endpoint. Render it through UI
+Elements, following
+<https://docs.cronofy.com/developers/getting-started/headless-selection/>.
+
 ### What comes back
 
 A live `200` response (nonprod, 2026-11-30) carried `scheduling_request_id`, `slot_selection`,

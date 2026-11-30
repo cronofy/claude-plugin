@@ -35,7 +35,7 @@ Reference: <https://docs.cronofy.com/developers/getting-started/set-up-a-sandbox
 
 4. **Set the callback URL** on the Hill Valley Futures page, so Scheduling Request webhooks have
    somewhere to go. While developing, a request inspector or temporary webhook testing site is
-   enough to watch them arrive. Swap it for their real endpoint once Step 4d of the build exists.
+   enough to watch them arrive. Swap it for their real endpoint once the build has a webhook route.
 
 5. **Note the members.** View Members on the Hill Valley Futures page lists the test members. **Doc
    Brown** is the one the documentation uses as a host. A member's `sub` is what a Scheduling
@@ -124,7 +124,7 @@ curl -s -o /dev/null -w '%{http_code}\n' \
   "https://$CRONOFY_API_HOST/v1/organizational_unit_members"
 ```
 
-`200` means both are right, and the member list is what Step 4b needs. `401` almost always means
+`200` means both are right, and the member list is what Step 3a needs. `401` almost always means
 the wrong data center rather than a bad token.
 
 ---

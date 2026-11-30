@@ -2,9 +2,9 @@
 name: cronofy-setup
 description: >
   Add Cronofy scheduling to the application in this repository, working in the developer's own
-  codebase: pick the right integration shape, install Cronofy's own SDK and UI components, write
-  only the glue code that genuinely has to be written, and verify each step against a live Sandbox
-  before moving on. Use whenever someone wants to add scheduling, interview booking, appointment
+  codebase: get them to a real booked meeting against a live Sandbox first, then build only the
+  pieces they ask for, out of Cronofy's own SDKs and UI components rather than hand-rolled
+  scheduling code. Use whenever someone wants to add scheduling, interview booking, appointment
   booking or meeting coordination to their product with Cronofy — "set up Cronofy", "add Cronofy to
   my app", "integrate Cronofy", "get started with Cronofy", "add interview scheduling", "book
   meetings from my app", "connect my users' calendars". Also use when an existing Cronofy
@@ -30,11 +30,16 @@ Two things make this different from reading the documentation to them:
 This is the instruction that governs tone throughout. The pull toward demonstrating how much you
 read is strong, and giving in to it costs the thing you actually want.
 
-The developer ran a command and is waiting. **Give them something before you ask them for
-anything.** The first two steps need no account, no credentials and no sign-up, so do them first.
+The developer ran a command and is waiting. **Everything before the first booked meeting is
+overhead.** One read of their repo, one sandbox, one booking. No questions, no choices, no
+explanation of what Cronofy is.
 
 A setup flow that opens with a list of questions feels like a form. One that opens with "the manual
 bit is `candidates.js:49`" feels like it read the code. Both take the same time.
+
+**Ask nothing you can defer.** A question before the booking is put to someone who has not seen the
+thing work yet, so they answer it by guessing. The same question after the booking gets a real
+answer, and half of them stop being worth asking at all.
 
 **Be brief.** They may be on a side project at eleven at night, not running an enterprise
 evaluation. A wall of findings reads as intrusive rather than impressive, and prompts "how do you
@@ -96,32 +101,20 @@ patience to prove something the one correct line number already proved.
 If they ask how you know something, answer plainly: which files you opened, that nothing left their
 machine, and that the plugin has no telemetry. Do not volunteer it unasked.
 
-**Ask one thing**, covering the two points you genuinely cannot read:
+**Then go straight to the sandbox.** Ask nothing here. Not whether they are evaluating or building
+for real, not how they want to work, not which integration shape they want. All of that is Step 4,
+once they have something working to answer from.
 
-> Quick check so I pitch this right: are you proving it works, or building it to keep? And do you
-> want me to explain as I go, or just build and show you the diff?
-
-**The first answer changes the order of everything below. Act on it, or do not ask it.**
-
-| They said | Order |
-|---|---|
-| **Proving it works** | Step 4 (Sandbox) → 5a → 5b. Get a booked meeting in front of them fast, then stop and ask what they want next. Webhook verification is plumbing and proves nothing to someone evaluating |
-| **Building it to keep** | Step 2 (webhook verification, no credentials) → 3 → 4 → 5 in order. Correctness matters more than speed, and the no-credential work earns the sign-up |
-
-A question whose answer does not change what you do next is a form field. Either branch on it or cut
-it.
-
-The second changes **how much you explain**, and it matters more than it looks. Someone who needs
-the explanation and does not get it goes quiet and gives up, and you never find out. Someone who
-does not need it is mildly annoyed. Those costs are not equal, so when it is unclear, explain more.
-
-Everything else — product type, stack, where things live — you already know. Do not ask it.
+The one thing you genuinely cannot read is how much explanation they want, and you do not need to
+ask that either. Read it from their behaviour, below. When it is unclear, explain more: someone who
+needed the explanation and did not get it goes quiet and gives up, and you never find out. Someone
+who did not need it is mildly annoyed. Those costs are not equal.
 
 ### Never ask "are you technical?"
 
 It is loaded, people answer it badly in both directions, and it is the wrong axis anyway. A senior
 backend engineer may have never touched OAuth. A product manager may deploy their own side
-projects. Ask how they want to work, as above, and read the rest from their behaviour.
+projects. Read it from their behaviour instead.
 
 **Signals to read, and recalibrate on at any point:**
 
@@ -142,57 +135,21 @@ imply they should have found something easy.
 Some people arriving here are evaluating rather than implementing: a product manager, a solutions
 engineer, someone sent by a developer. The repo may be empty, irrelevant, or absent.
 
-Do not plough on reading a codebase that is not there. Say what you can see, then offer the two
-useful paths:
+Almost nothing changes, which is the point of this order. Do not plough on reading a codebase that
+is not there. Say plainly that you cannot see an application here, then carry straight on to the
+sandbox and the booking. They get a real meeting in minutes without writing a line, which is usually
+what they came for.
 
-- **"Show me what this would look like"** — use the Sandbox directly. Create a Scheduling Request,
-  give them a booking link they can click. They see a real booked meeting in minutes with no code at
-  all. This is usually what they actually want.
-- **"Set it up in our product"** — they need the repo. Help them get the right person or the right
-  checkout, and say plainly that the useful version of this runs where the code is.
+What changes is Step 4. There is no `candidates.js:49` to offer them, so ask the open version: what
+they would want this wired into, and whether they want help getting the right person or the right
+checkout in front of it.
 
 Never make someone feel they turned up in the wrong place.
 
-## Step 2 — Prove the hard part, with no credentials
+## Step 2 — Get them a Sandbox
 
-**Skip this step entirely if they said they're proving it works.** Go straight to Step 4. Come back
-here once a meeting is booked and they want it done properly.
-
-Still no account needed. Write the **webhook signature verification** and test it.
-
-This is deliberately first. It is the piece most likely to be written wrong, it is pure computation,
-and it can be proven correct against a published test vector before the developer has signed up for
-anything. See `references/managed-scheduling-api.md` for the rules, the vector and the trap.
-
-Run the test. Show them passing output. They now have working, verified code in their repo and have
-given you nothing.
-
-## Step 3 — Choose the integration shape
-
-The decision the rest of the build hangs on.
-
-**Who creates the meeting?**
-
-- **Their users, from inside their product** (a recruiter scheduling an interview) → **Scheduler
-  Embed**. Their server signs a short-lived Embed Token; the Embed is a web component that drops
-  into their page. They write almost no scheduling UI.
-- **Their system, automatically** (a candidate reaches the interview stage) → **the API**. Create a
-  Scheduling Request server side and send the recipient the link Cronofy returns.
-- **Both** is normal. Build one, prove it, add the other.
-
-**Where does the recipient pick a time?**
-
-- **Cronofy's booking page** → use `primary_select_url`. Nothing to build.
-- **Inside their product** → use `integration_operations.simple_available_slots_url`, rendered with
-  UI Elements rather than a hand-built picker.
-
-Propose the shape and why, in a sentence or two. Then confirm before building on it.
-
-## Step 4 — Now get them a Sandbox
-
-Only now, when they have seen their own code understood and a passing test. The Sandbox is an
-Organizational Unit Cronofy creates, pre-populated with test members, Selection Rules and a
-Template, so everything can be built without connecting a real calendar.
+The Sandbox is an Organizational Unit Cronofy creates, pre-populated with test members, Selection
+Rules and a Template, so everything can be built without connecting a real calendar.
 
 **You cannot do this part.** It is a dashboard flow, roughly five minutes. Do not try to automate
 sign-up.
@@ -201,8 +158,10 @@ Keep it to two or three lines: a sandbox is the first step, it takes about five 
 the link. Then the steps from `references/sandbox.md` as a short numbered list. Do not explain what
 a Sandbox is or why it exists before they have asked.
 
-What you need back: the **API host**, the Organizational Unit **access token**, the **client
-secret**, and the Embed **public key** and **secret** if they chose the Embed.
+What you need back: the **API host**, the Organizational Unit **access token** and the **client
+secret**. That is everything the booking needs. Do not collect the Embed keys here — nothing before
+Step 5 uses them, and asking for credentials you have no use for yet is the behaviour this whole
+flow is trying to avoid.
 
 ### Offer the paste form
 
@@ -233,21 +192,21 @@ one — a token sent to a guessed host is a leaked token.**
 uses) and confirm it is gitignored first. Read them from the environment. Never write a token into a
 source file, a test fixture, a commit, or your own reply.
 
-## Step 5 — Build, one piece at a time, verifying each
+## Step 3 — Get a meeting booked
 
 Endpoint, payload and response detail: `references/managed-scheduling-api.md`. Use it exactly. Never
 invent an endpoint, field or header, and never guess a documentation URL.
 
-**5a. Reach the Sandbox.** Before any application code, confirm the token and host work: list the
+**3a. Reach the Sandbox.** Before any application code, confirm the token and host work: list the
 Organizational Unit's members. This catches a wrong data center or stale token immediately, rather
 than much later as a confusing failure.
 
-**5b. Create a Scheduling Request and book it.** One request, a Sandbox member as host, their own
+**3b. Create a Scheduling Request and book it.** One request, a Sandbox member as host, their own
 email as recipient. Check a `primary_select_url` comes back, then **have them open it and book a
 time.**
 
-This is the moment the whole thing becomes real: a meeting they can see, created from their own
-codebase, with no scheduling UI written. Do not rush past it or bundle it into a larger step.
+This is the moment the whole thing becomes real: a meeting they can see, with no scheduling UI
+written and nothing chosen or configured. Do not rush past it or bundle it into a larger step.
 
 Creating a request **sends an invitation email**. Ask before the first one, and use the address they
 give you rather than one you inferred. For runs where nobody needs to receive anything, pass
@@ -256,15 +215,138 @@ give you rather than one you inferred. For runs where nobody needs to receive an
 **Check the response against what you sent.** Undocumented fields return `200` and are silently
 dropped.
 
-**5c. Wire it into their code.** Now the real integration, against their models, their customer id,
-their error handling, their config. Reuse what the repo already does.
+## Step 4 — Now ask what they want
 
-**5d. Connect the webhook.** The verification from Step 2 already works. Mount it where their routes
-live, point the callback URL at it, and confirm a real webhook arrives and verifies.
+They have a booked meeting. This is the first point where a question earns its place, because it is
+the first point where they can answer from something they have seen rather than from a guess.
 
-**5e. Provisioning, when they need it.** In production their application provisions one
-Organizational Unit per customer. This is **early access** and must be enabled for their
-organization first. Everything else can be built in the Sandbox meanwhile.
+Offer four things, one line each:
+
+> - **Invite a colleague** and book against each other, so you can watch it work with two real people
+> - **Use Selection Rules and Templates** — let Cronofy choose the host, or create requests from a
+>   meeting type set up in advance
+> - **Create a request with the Embed** — let your users schedule from inside your product
+> - **Build your own booking page** — offer the times in your application instead of sending people
+>   to Cronofy's
+>
+> Or tell me what you actually want to do with this.
+
+The middle three are the remaining cards on
+<https://docs.cronofy.com/developers/getting-started/>. Steps 2 and 3 of this skill are the first
+two, *Set up a Sandbox* and *Create a request with the API*. **Keep the guide's names.** Someone who
+leaves the chat and reads the documentation should recognise what they already did, and find the
+page for what they picked.
+
+**The open one is not padding.** It is where "wire it into our product", "what happens when someone
+cancels" and "how does this work across 500 customers" come from, and those are the answers worth
+having. The named offers are there so that someone who does not yet know what to ask has something
+to say instead of going quiet.
+
+Then take whatever they said and find it here:
+
+| They say | Go to |
+|---|---|
+| Invite a colleague | 5a |
+| Let Cronofy choose the host, or reuse a meeting type | 5b |
+| Their users scheduling from inside their product | 5c |
+| The times on their own page, not Cronofy's | 5d |
+| Wire it into their code | 5e |
+| Tell me when someone books or cancels | 5f |
+| One sandbox per customer, for production | 5g |
+| Conferencing, transcription, calendars and availability | Not this skill. Point at <https://docs.cronofy.com/developers/getting-started/> and say plainly that it is a different part of the product |
+| Nothing yet, they have seen enough | Step 6, cleanly |
+
+**"Nothing yet" is a good outcome.** Someone who reached a booked meeting in ten minutes and stopped
+has learned exactly what they came to learn. Do not sell them the rest.
+
+Come back to this question after each piece. Finish one, show it working, ask again — and drop the
+two concrete offers once they have outgrown them.
+
+## Step 5 — Build the piece they picked
+
+**5a. Invite a colleague.** Two versions, and the gap between them matters:
+
+- **The one that works today needs nothing new.** Create a second Scheduling Request with the
+  colleague's email as recipient and a Sandbox member as host. They get the invitation, open the
+  booking page, pick a time, and both people watch it land.
+- **Their colleague's own calendar driving the availability** is the more convincing version, and it
+  needs the colleague added as a member: `POST /v1/organizational_unit_directory_users`, then send
+  them their `operation_urls.individual_onboarding_url` to connect their calendar. **This is early
+  access** and returns `403` until it is enabled for their organization. Say so before they choose
+  it, not after. A Sandbox Organizational Unit holds at most 20 people.
+
+**This sends a real email to a real person.** Take the address from them, never infer it from the
+repo, a git log or their own address, and say what their colleague will receive before you send
+anything. Do not pass `disable_email_notifications` here — unlike the test run in Step 3, the email
+is the whole point.
+
+**5b. Use Selection Rules and Templates.** Every request so far named its host. A Selection Rule
+hands that choice to Cronofy, and it is the quickest way to show someone what the product actually
+does, because the difference is visible without writing anything.
+
+Swap `host: { sub }` for `host_group: { sub }`, using the rule's `sub`. The Sandbox ships two:
+
+- **Either Doc or Marty** — one of them attends. Offers Monday to Wednesday 08:00–17:00, and
+  Thursday to Friday 08:00–15:00.
+- **Both Doc and Marty** — both attend. Offers only Monday to Wednesday 09:00–15:00.
+
+Create one request with each and compare the times offered. Fewer required people, or more to choose
+from, means more times. That comparison is the whole idea of the product, and it costs two API calls.
+
+A **Template** is a meeting type set up in advance: title, length, location and who hosts it, which
+can itself be a Selection Rule. Pass `scheduling_request_template: { sub }` with the recipients and
+nothing else, and the Template supplies the rest. The Sandbox's is **Discuss Flux Capacitor
+project**, 30 minutes, hosted by Either Doc or Marty.
+
+**Both `sub`s come from the dashboard**, under View Selection Rules and View Templates on the
+Sandbox page. These references carry no endpoint for either, so do not guess one.
+
+**Templates cannot be created or edited in the Sandbox yet.** Anyone who wants their own meeting type
+will hit that, so say it before they find it.
+
+This is also where "can we set a default length, or stop last-minute bookings?" belongs. It is not a
+per-request parameter, whatever it looks like — see the verified note in
+`references/managed-scheduling-api.md`.
+
+Guide: <https://docs.cronofy.com/developers/getting-started/rules-and-templates/>
+
+**5c. Create a request with the Embed.** Their users schedule from inside their product, rather than
+their system doing it automatically. Their server signs a short-lived Embed Token; the Embed
+(`cronofy-scheduler-embed`) is a web component that drops into their page, so they write almost no
+scheduling UI.
+
+This needs the Embed **public key** and **secret**, which Step 2 deliberately did not collect. Send
+them back to the dashboard for those two values.
+
+It is also the only path where `correlation-id` does anything. It is an Embed attribute, not an API
+parameter, which is why it shows up in webhooks as `metadata.scheduler.correlation_id`. On the API
+path it returns `200` and is silently ignored.
+
+Guide: <https://docs.cronofy.com/developers/getting-started/first-embed-request/>
+
+**5d. Build your own booking page.** The times appear in their application instead of on Cronofy's
+page. Render `integration_operations.simple_available_slots_url` with UI Elements rather than a
+hand-built picker. A plain `GET` on that URL returned `404` on a live environment (2026-11-30), with
+and without the access token, so it is not a fetch-and-parse endpoint — follow the guide rather than
+improvising around it.
+
+Guide: <https://docs.cronofy.com/developers/getting-started/headless-selection/>
+
+**5e. Wire it into their code.** The real integration, against their models, their customer id,
+their error handling, their config. It goes at the line you named in Step 1. Reuse what the repo
+already does rather than introducing a second way of making HTTP calls or reading config.
+
+**5f. Webhook verification, then the endpoint.** Write the signature verification first and test it
+on its own. It is pure computation with a published test vector, so it can be proven correct before
+anything is mounted, and it is the piece most likely to be written wrong. **The trap is that a naive
+implementation passes the published vector and then fails on every real webhook** — the rules, the
+vector and the trap are in `references/managed-scheduling-api.md`. Run the test and show passing
+output. Then mount it where their routes live, point the callback URL at it, and confirm a real
+webhook arrives and verifies.
+
+**5g. Provisioning, for production.** Their application provisions one Organizational Unit per
+customer, against the tenant model you found in Step 1. This is **early access** and must be enabled
+for their organization first. Everything else can be built in the Sandbox meanwhile.
 
 ## Step 6 — Hand over honestly
 
