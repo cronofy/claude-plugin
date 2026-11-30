@@ -104,7 +104,31 @@ function gitignoreWarning() {
   }
 }
 
-const page = (warning) => `<!doctype html>
+/**
+ * What is already in .env. Secret VALUES are never returned or rendered, only
+ * which keys have one. The host is not a secret, so it comes back to pre-select.
+ */
+function readExisting() {
+  const set = new Set();
+  let host = null;
+  let text = "";
+  try {
+    text = fs.readFileSync(ENV_PATH, "utf8");
+  } catch (_) {
+    return { set, host };
+  }
+  for (const line of text.split("\n")) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)$/);
+    if (!m) continue;
+    const value = m[2].trim().replace(/^["']|["']$/g, "");
+    if (!value) continue;
+    if (m[1] === "CRONOFY_API_HOST") host = value;
+    else set.add(m[1]);
+  }
+  return { set, host };
+}
+
+const page = (warning, existing) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cronofy credentials</title>
@@ -134,6 +158,7 @@ const page = (warning) => `<!doctype html>
   input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem}
   input:focus,select:focus{outline:2px solid var(--line2);outline-offset:1px}
   .opt{color:var(--text2);font-weight:400}
+  .kept{color:var(--ok);font-weight:400;font-size:.8125rem}
   button{font:inherit;font-weight:600;font-size:.9375rem;background:var(--ink);color:var(--bg);
          border:0;border-radius:.5rem;padding:.6875rem 1.25rem;cursor:pointer}
   button:hover{opacity:.9}
@@ -153,17 +178,29 @@ Add it before saving, or your credentials could end up in a commit.</div>` : ""}
   <label><span class="lab">Data center</span>
     <span class="hint">The one you chose at sign-up.</span>
     <select name="CRONOFY_API_HOST" required>
-      ${HOSTS.map(([h, r]) => `<option value="${esc(h)}">${esc(h)} &mdash; ${esc(r)}</option>`).join("")}
-      <option value="__other">Something else (internal or pre-production)</option>
+      ${HOSTS.map(([h, r]) => `<option value="${esc(h)}"${
+        existing.host === h ? " selected" : ""}>${esc(h)} &mdash; ${esc(r)}</option>`).join("")}
+      <option value="__other"${
+        existing.host && !HOSTS.some(([h]) => h === existing.host) ? " selected" : ""
+      }>Something else (internal or pre-production)</option>
     </select></label>
-  <label id="otherwrap" style="display:none"><span class="lab">API hostname</span>
+  <label id="otherwrap" style="display:${
+    existing.host && !HOSTS.some(([h]) => h === existing.host) ? "block" : "none"
+  }"><span class="lab">API hostname</span>
     <span class="hint">For example <code>api-nonprod.example.com</code>. Hostname only.</span>
-    <input name="CRONOFY_API_HOST_OTHER" autocomplete="off" spellcheck="false"></label>
-  ${FIELDS.map((f) => `<label><span class="lab">${esc(f.label)}${
-    f.required ? "" : ' <span class="opt">(optional)</span>'}</span>
-    <span class="hint">${esc(f.hint)}</span>
-    <input name="${esc(f.key)}" ${f.required ? "required" : ""} autocomplete="off"
-      spellcheck="false" autocapitalize="off"></label>`).join("")}
+    <input name="CRONOFY_API_HOST_OTHER" autocomplete="off" spellcheck="false"
+      value="${existing.host && !HOSTS.some(([h]) => h === existing.host) ? esc(existing.host) : ""}"></label>
+  ${FIELDS.map((f) => {
+    const have = existing.set.has(f.key);
+    return `<label><span class="lab">${esc(f.label)}${
+      have ? ' <span class="kept">already set</span>'
+           : (f.required ? "" : ' <span class="opt">(optional)</span>')}</span>
+    <span class="hint">${have ? "Leave blank to keep the current value."
+                              : esc(f.hint)}</span>
+    <input name="${esc(f.key)}" ${f.required && !have ? "required" : ""} autocomplete="off"
+      spellcheck="false" autocapitalize="off"
+      placeholder="${have ? "•".repeat(12) : ""}"></label>`;
+  }).join("")}
   <button type="submit">Save to ${esc(path.basename(ENV_PATH))}</button>
 </form>
 <p class="alt">Prefer not to use a form? Close this and edit
@@ -195,7 +232,7 @@ go back to the terminal.</p></div></body></html>`;
 const server = http.createServer((req, res) => {
   if (req.method === "GET" && (req.url === "/" || req.url.startsWith("/?"))) {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    return res.end(page(gitignoreWarning()));
+    return res.end(page(gitignoreWarning(), readExisting()));
   }
 
   if (req.method === "POST" && req.url === "/save") {
