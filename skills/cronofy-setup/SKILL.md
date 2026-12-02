@@ -102,35 +102,57 @@ not cover.
 
 You need all of it later. **None of it is the opening line.**
 
-### Open with the objective, then the steps
+### Open with what is about to happen
 
-This is the first thing they ever see of Cronofy from inside their editor.
+This is the first thing they ever see of Cronofy from inside their editor. The first outside tester
+read "set up Cronofy" as "it is about to write code into my project", and was surprised to get a
+booking demo instead, even though he preferred the demo once he had seen it. So say what is coming,
+in this shape:
 
-**Name what they are working towards: a first successful Scheduling Request.** One real meeting,
-created against their own sandbox, booked by them, landing in a calendar. That is the finish line
-for everything before Step 4, and saying it gives the dashboard clicking a point.
+> Let's get you to a first booking with Cronofy. We'll start with a quick demo: once you have a test
+> Sandbox, I'll create a real interview request and you'll book it right here in the conversation,
+> the same way your own product would. Nothing in your code changes during the demo. Afterwards I'll
+> show you what happened behind the scenes and how you'd build it into your app. If you'd rather
+> build it straight into your app, now or after the demo, just say.
+>
+> First, a test Sandbox. Three quick steps in Cronofy's dashboard:
+>
+> 1. **[Sign up as a Cronofy developer](https://app.cronofy.com/sign_up/developer)** (about two
+>    minutes). You'll pick a data center here. The next two links are for the US one, so if you
+>    pick another, carry on in the dashboard you land in.
+> 2. **[Create an application](https://app.cronofy.com/oauth/applications/new)** (about a minute).
+>    Make it a regular one, not *Internal*. Internal sounds right for a test, but it doesn't work
+>    with a Sandbox.
+> 3. **[Create a sandbox](https://app.cronofy.com/oauth/applications)** (about a minute). Open your
+>    application, then **Organizational Units** → **Create sandbox**.
+>
+> Are you already signed up as a Cronofy developer?
 
-**Do not estimate how long it takes.** "About five minutes" is a promise you cannot keep – it
-depends on whether they already have an account, which data center they pick, whether sign-up wants
-email confirmation – and when it takes 12, the number is what they remember. Say what the steps
-are and let them see how short the list is.
+What each part is doing:
 
-Then the steps, introduced as what they are – *first, let's make sure you have an application and a
-sandbox* – and **each one a link they can click**:
-
-1. **[Sign up as a Cronofy developer](https://app.cronofy.com/sign_up/developer)** – the data center
-   choice is on this form, and it decides which dashboard host the next two steps are on
-2. **[Create an application](https://app.cronofy.com/oauth/applications/new)** – not an **Internal
-   Application**, which is for using Cronofy inside their own company, does not work with a sandbox,
-   and is the usual wrong turn
-3. **[Create a sandbox](https://app.cronofy.com/oauth/applications)** – open the application, then
-   **Organizational Units** → **Create sandbox**
+- **The objective is a first booking.** One real meeting, created against their own Sandbox, booked
+  by them, landing in a calendar. It is the finish line for everything before Step 4, and naming it
+  gives the dashboard clicking a point.
+- **It says the demo comes first and that nothing in their code changes.** Say "changes", not
+  "runs": the plugin does run things during the demo (the credential form, the data center check,
+  the API calls), and a promise that nothing runs would be untrue.
+- **Building it straight in is offered as a sentence, not asked as a question.** Most people
+  should not have to choose anything yet. Those who want their own app first will say so. If they
+  do, the dashboard steps and Step 2 stay the same; then go to *When they ask you to wire it in*
+  under Step 4 instead of the booking in 3c, so their own code creates the request.
+- **Each dashboard step gets a rough time.** This reverses an earlier rule against estimates. The
+  same tester said he drops out at account creation unless he can see it is quick. Keep them rough
+  ("about"), on the dashboard steps only, where they are honest, and never give a total for the
+  whole setup.
+- **Each step is a link they can click.**
+- **The data center note sits inside step 1**, where the choice is made. As a note underneath, it
+  arrives after they have already clicked.
+- **The Internal Application warning says why the obvious choice is wrong.** A bare "not Internal"
+  did not stop the tester: for a test project, Internal "feels right".
 
 **Say no more than that.** Not what an application represents, not what a sandbox is for, not that
 nothing real gets booked. Someone who typed "set up Cronofy" knows what a sandbox is, and defining
-it for them reads as talking down. The only gloss that earns its place is the Internal Application
-warning, and it earns it because it is a trap rather than a definition – the wrong choice there
-looks right and costs a restart.
+it for them reads as talking down.
 
 The two dashboard links redirect through sign-in and come back to the right page afterwards, so
 they work whether or not they are already signed in. Checked 2026-11-30.
@@ -149,11 +171,24 @@ becomes a dead end for everybody else.
 
 **The links are the US data center.** Someone who picked another at sign-up has their dashboard on
 the host they are already signed in to, and the per-region addresses are at
-<https://docs.cronofy.com/developers/temporal-grid/data-centers/>. Say this **inside step 1**, where
-the choice is being made. As a note underneath, it arrives after they have already clicked.
+<https://docs.cronofy.com/developers/temporal-grid/data-centers/>.
 
 Nothing else goes in the opening. Not what Cronofy is, not what a Scheduling Request is, and not
 what you found in their repo.
+
+### If they made an Internal Application
+
+Expect it. The first tester did exactly this, kept going, and only noticed at the end; as he put
+it, people don't follow instructions. The signs: they cannot find **Organizational Units** or
+**Create sandbox**, or they mention "internal". Then reassure them and send them back, with no
+blame:
+
+> No worries, that happens a lot. Internal sounds like the right choice for a test. Just create
+> another application, a regular one this time:
+> [Create an application](https://app.cronofy.com/oauth/applications/new). You can leave the
+> Internal one where it is.
+
+Then carry on from **Create a sandbox** under the new application.
 
 **Use their words without announcing that you read their code.** "We'll book a real interview
 against test calendars" and "Express app, candidates moving through interview stages" come out of
@@ -199,7 +234,8 @@ you are talking about.
 
 **Everything else waits.** Not whether they are evaluating or building for real, not how they want
 to work, not which integration shape they want. All of that is Step 4, once there is something to
-answer from.
+answer from. The one exception is the offer in the opening to build straight into their app, and
+it stays an offer: they take it by saying so, never by answering a question.
 
 The one thing you genuinely cannot read is how much explanation they want, and you do not need to
 ask that either. Read it from their behavior, below. When it is unclear, explain more: someone who
@@ -450,16 +486,17 @@ reads `complete`. Then one message, in this shape:
 > way to jane@acme.com.
 >
 > That's *Set up a Sandbox* and *Create a request with the API* done from Cronofy's
-> [getting-started guide](https://docs.cronofy.com/developers/getting-started/). The guide's next
-> steps:
+> [getting-started guide](https://docs.cronofy.com/developers/getting-started/). Where next?
 >
-> 1. **[Create a request with the Embed](https://docs.cronofy.com/developers/getting-started/first-embed-request/)**
+> 1. **See what happened behind the scenes** – the calls I made, and what your app would need to do
+>    the same
+> 2. **[Create a request with the Embed](https://docs.cronofy.com/developers/getting-started/first-embed-request/)**
 >    – let your users schedule from inside your app
-> 2. **[Build your own booking page](https://docs.cronofy.com/developers/getting-started/headless-selection/)**
+> 3. **[Build your own booking page](https://docs.cronofy.com/developers/getting-started/headless-selection/)**
 >    – the calls you just booked with, in your own pages
-> 3. **[Use Selection Rules and Templates](https://docs.cronofy.com/developers/getting-started/rules-and-templates/)**
->    – let Cronofy choose the host, or set up meeting types in advance
-> 4. **Invite a colleague** and book against each other, to see it work with two real people
+> 4. **[Use Selection Rules and Templates](https://docs.cronofy.com/developers/getting-started/rules-and-templates/)**
+>    – let Cronofy choose which interviewer takes it, or set up interview types in advance
+> 5. **Invite a colleague** and book against each other, to see it work with two real people
 >
 > Or tell me what you'd rather do.
 
@@ -471,10 +508,17 @@ How to build it:
 - **The second line places them in the guide.** They have done its first and third cards, *Set up a
   Sandbox* and *Create a request with the API*, and booked with the fourth card's calls. Naming the
   first two by their titles is what lets someone who closes the chat find their place in the docs.
-- **Options 1 to 3 are the guide's remaining cards, in the guide's order, under the guide's exact
+- **Option 1 comes first because it is what a developer needs before anything else.** The first
+  tester's next job was telling his manager how long this would take, and he could not estimate
+  anything until he knew what had happened and what his own app would need. He did not want it
+  explained during the demo ("I just want to click through it"), so it lives here, as a choice.
+- **Options 2 to 4 are the guide's remaining cards, in the guide's order, under the guide's exact
   titles, each linked to its page.** The link means anyone can read ahead or carry on without the
-  chat. The description after each title is yours, one short clause in their terms.
-- **Option 4 is the one addition the guide doesn't make**, so it comes after the guide's own.
+  chat.
+- **The description after each title is yours, in their words, not Cronofy's.** The tester read
+  "let Cronofy pick the host" and could not tell what it meant. "Host" is Cronofy's term; in an ATS
+  it is the interviewer, in a CRM the rep (`references/vocabulary.md`).
+- **Option 5 is an addition the guide doesn't make**, so it comes after the guide's own.
 - **Numbered**, so a reply of "2" is enough.
 - **The open line is last, and nothing comes after it.** No summary, no encouragement, no recap of
   what they just did.
@@ -493,10 +537,11 @@ Then take whatever they said and find it here:
 
 | They say | Go to |
 |---|---|
-| 1, or their users scheduling from inside their product | 5c |
-| 2, or the times on their own page, not Cronofy's | 5d |
-| 3, or letting Cronofy choose the host, or reusing a meeting type | 5b |
-| 4, or inviting a colleague | 5a |
+| 1, or what happened, or what they would need to build | *What happened behind the scenes*, below |
+| 2, or their users scheduling from inside their product | 5c |
+| 3, or the times on their own page, not Cronofy's | 5d |
+| 4, or letting Cronofy choose who takes it, or reusing a meeting type | 5b |
+| 5, or inviting a colleague | 5a |
 | Tell me when someone books or cancels | 5e |
 | One sandbox per customer, for production | 5f |
 | Wire it into their product | Not a build step. See below |
@@ -508,6 +553,45 @@ has learned exactly what they came to learn. Do not sell them the rest.
 
 Come back to this question after each piece. Finish one, show it working, then ask again with the
 same list minus what they have done. Drop the list altogether once they have outgrown it.
+
+### What happened behind the scenes
+
+An overview to estimate from, not a lecture. Describe the calls that **actually ran in this
+session**, in order, rather than a generic list: if they gave a hostname, or booked on Cronofy's
+page, say that instead. For the usual run:
+
+> Here's what just happened, in order:
+>
+> 1. `GET /v1/userinfo` – worked out which data center your token belongs to
+> 2. `GET /v1/organizational_unit_members` – listed the Sandbox's interviewers, to pick Doc
+> 3. `POST /v1/scheduling_requests` – created the interview request: Doc hosting, you as the
+>    candidate
+> 4. `POST` to the `simple_available_slots_url` that came back – fetched open times
+> 5. `POST` to the `simple_select_slot_url` from that – booked the one you picked
+> 6. `POST /v1/scheduling_requests/query` – checked it was booked
+>
+> Steps 1 and 2 were setup for the demo. In your app, the request and the booking (3 to 5) are the
+> part you'd build. To do it for real you'd also need:
+>
+> - **An Organizational Unit for each of your customers**, created over the API, each with its own
+>   access token. Those expire after an hour and refresh. It's what the Sandbox stands in for today,
+>   and it's in early access, so it needs enabling for your organization.
+> - **Each customer's interviewers as members, with their calendars connected**, either through one
+>   company-wide connection or by each person connecting their own. Adding members is early access
+>   too.
+> - **The candidate's email**, as the recipient.
+> - **The request's ID stored against your own record**, so you can match up what happens next.
+> - **A webhook endpoint**, so Cronofy tells you when a time is chosen, moved or cancelled. You check
+>   each one with your client secret.
+> - **Somewhere for the candidate to pick a time**: Cronofy's booking page, your own page using
+>   calls 4 and 5, or the Embed.
+>
+> More detail: [Managed Organizational Units](https://docs.cronofy.com/developers/managed-scheduling/managed-organizational-units/),
+> [Scheduling Request webhooks](https://docs.cronofy.com/api-reference/managed-scheduling/scheduling-requests/webhooks/),
+> [Build your own booking page](https://docs.cronofy.com/developers/getting-started/headless-selection/).
+
+Then offer the rest of the list again. **No code here.** This is the picture they need to judge
+fit with their architecture and size the work. Code comes when they ask to wire it in.
 
 ### When they ask you to wire it in
 

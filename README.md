@@ -1,11 +1,15 @@
 # Cronofy for Claude Code
 
-Set up Cronofy with Claude Code, working in your own repository.
+Try Cronofy from Claude Code: a live booking demo first, then how to build it into your app.
 
 This plugin gives Claude Code what it needs to set up Cronofy properly: the current API reference,
-which parts the SDKs cover and which they don't, and the traps the docs don't mention. It gets you
-to a real booked meeting against a live Sandbox, checking each step as it goes, then helps with
-whichever piece you want next.
+which parts the SDKs cover and which they don't, and the traps the docs don't mention. It starts
+with a demo, getting you to a real booked meeting against a live Sandbox and checking each step as
+it goes. Nothing in your code changes during the demo. Afterwards it shows you what happened and
+helps with whichever piece you want next. If you'd rather build it straight into your app, say so.
+
+**Want to see exactly what it will do before you run it?** It's all in one readable file:
+[`skills/cronofy-setup/SKILL.md`](skills/cronofy-setup/SKILL.md).
 
 ## Install
 
@@ -49,17 +53,19 @@ It's [the getting-started guide](https://docs.cronofy.com/developers/getting-sta
 conversation. It follows the guide's steps under the guide's names, but it reads your repo, makes
 the calls for you and checks that each step worked.
 
-1. **Gets you a Sandbox.** Three dashboard steps, each one a link: sign up, create an application,
-   create a Sandbox. If you've done some of them already, it picks up where you are.
+1. **Gets you a Sandbox.** Three dashboard steps, each one a link: sign up (about two minutes),
+   create an application and create a Sandbox (about a minute each). If you've done some of them
+   already, it picks up where you are.
 2. **Asks for one credential.** Your Sandbox's access token, through a small form on your own
    machine that writes it straight into your gitignored `.env`. You can edit the file yourself
    instead. It works out which data center you're on by itself.
 3. **Books a meeting in the conversation.** It creates a real Scheduling Request against your
    Sandbox, shows you open times in your own time zone and books the one you pick. The invite lands
-   in your inbox. No code written, nothing configured.
-4. **Then asks what you want next.** Invite a colleague and book against each other, use Selection
-   Rules and Templates, create a request with the Embed, or build your own booking page. Those are
-   the guide's own next steps. Or stop there, which is a good outcome too.
+   in your inbox. Nothing in your code changes.
+4. **Then asks what you want next.** See what happened behind the scenes and what your app would
+   need, or take one of the guide's next steps: create a request with the Embed, build your own
+   booking page, or use Selection Rules and Templates. You can also invite a colleague and book
+   against each other, or stop there, which is a good outcome too.
 5. **Does that one piece**, checks it against the Sandbox, and asks again.
 
 ## What it won't do

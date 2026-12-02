@@ -1,7 +1,11 @@
 # Trying this out
 
-This is an early trial of a Claude Code plugin that sets up a Cronofy integration inside a
-developer's own codebase. We want to know whether it works and where it falls over.
+This is an early trial of a Claude Code plugin that runs a live Cronofy booking demo from inside a
+developer's project, then shows how to build it in. Nothing in your code changes during the demo.
+We want to know whether it works and where it falls over.
+
+You can read exactly what it does before you run it:
+[`skills/cronofy-setup/SKILL.md`](skills/cronofy-setup/SKILL.md).
 
 **About 20 minutes**, most of it waiting on you rather than the plugin.
 

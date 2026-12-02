@@ -18,6 +18,11 @@ history has the detail behind each one.
   time zone handling come from the SDKs, the Embed and UI Elements. Managed scheduling is the one
   exception, because the SDKs don't cover it yet, so a thin client is written for it.
 
+- **The skill file is linked from the README and TESTING, so people can read it before they run
+  it.** The tester ran it because he trusted the person beside him, and said he'd otherwise want to
+  read what it does first. He suggested copying the skill into the test app. A link gives the same
+  thing without a second copy to keep in step.
+
 ## How the conversation runs
 
 - **A booked meeting comes before any preference question.** Asking "are you evaluating or building
@@ -29,10 +34,23 @@ history has the detail behind each one.
 - **It opens with the objective and three linked steps.** An earlier version led with an observation
   about the repo ("Express app, candidates moving through interview stages"), which read as an
   audit.
-- **The plugin gives no time estimates.** "About five minutes" is a promise it can't keep, and when
-  it takes 12 the number is what people remember.
+- **The opening says it's a demo first, and that nothing in their code changes.** The first outside
+  tester read "set up Cronofy" as "it's going to write code into my project", and was surprised to
+  get a booking demo, though he preferred the demo once he'd seen it. Building straight into their
+  app is offered in a sentence rather than asked as a question. It says "nothing in your code
+  changes" rather than "nothing runs", because the plugin does run things during the demo.
+- **Each dashboard step gets a rough time estimate.** This reverses an earlier decision to give
+  none, made because "about five minutes" was a promise the plugin couldn't keep. The same tester
+  said he drops out at account creation unless he can see it's quick, and that's the bigger risk.
+  So the estimates stay rough ("about"), sit on the dashboard steps only, where they're honest, and
+  there's never a total for the whole setup.
 - **No definitions of things developers already know**, like what a Sandbox is for. The one gloss
-  kept is the Internal Application warning, because that one is a trap.
+  kept is the Internal Application warning, because that one is a trap. It says why the obvious
+  choice is wrong ("Internal sounds right for a test"), because a bare "not Internal" didn't stop
+  the tester.
+- **Anyone who made an Internal Application gets a way back, not a telling-off.** They're told it
+  happens a lot and to create another, regular application. Expect it: people don't follow
+  instructions, and the tester kept going and only noticed at the end.
 - **Every point someone can skip to stands on its own.** People who skip a step also skip the
   orientation in it, so nothing refers back to a step they may not have read.
 - **It names their project only where that's load-bearing.** Otherwise it uses their domain words,
@@ -77,12 +95,21 @@ history has the detail behind each one.
 
 - **One message, sent only once the booking is confirmed.** A line confirming it in the developer's
   own words, a line saying which of the guide's steps they've now done, then the options.
-- **The options are the guide's remaining cards, plus inviting a colleague.** The Embed, building
-  your own booking page, and Selection Rules and Templates, in the guide's order, under its exact
-  titles, each linked to its page so anyone can carry on without the chat. Numbered, so "2" is a
-  full answer. Inviting a colleague comes last, as the one addition the guide doesn't make. The
-  guide's production and "beyond scheduling" sections aren't cards, so they're reached through the
-  open question.
+- **The first option is what happened behind the scenes.** The calls that ran, in order, what their
+  own app would need to do the same in production, and links to read further. The tester wanted
+  this before anything else: his next job was telling his manager how long it would take, and he
+  couldn't estimate without it. He didn't want it explained during the demo ("I just want to click
+  through it"), so it lives here, as a choice.
+- **Then the guide's remaining cards, then inviting a colleague.** The Embed, building your own
+  booking page, and Selection Rules and Templates, in the guide's order, under its exact titles,
+  each linked to its page so anyone can carry on without the chat. Numbered, so "2" is a full
+  answer. Inviting a colleague comes last, as an addition the guide doesn't make. The guide's
+  production and "beyond scheduling" sections aren't cards, so they're reached through the open
+  question.
+- **Each option is described in the developer's words.** The tester couldn't tell what "let Cronofy
+  pick the host" meant. In an ATS the host is the interviewer.
+- **No "book a demo" option.** It was suggested, and the tester turned it down: having just done the
+  demo himself, what he wanted next was to see the code.
 - **"Wire it into my code" isn't on the menu.** It's always reachable through the open question, and
   offering it first pushes people to build before they've seen enough.
 - **"Nothing yet" is a good outcome.** Someone who books a meeting and stops has learned what they
