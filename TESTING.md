@@ -8,6 +8,9 @@ developer's own codebase. We want to know whether it works and where it falls ov
 You don't need to be a developer. If you get stuck, write down where. That's what we're looking
 for.
 
+**You'll need Claude Code, and Node.js 18 or later.** The plugin runs two small scripts on your
+machine, and the test app below needs Node too. Run `node --version` in a terminal to check.
+
 ---
 
 ## 1. Install the plugin

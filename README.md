@@ -71,6 +71,8 @@ the calls for you and checks that each step worked.
 ## What you'll need
 
 - Claude Code
+- Node.js 18 or later. The plugin runs two small scripts on your machine: the credential form and
+  the check that finds your data center. Run `node --version` to see what you have.
 - Ideally, the repository you're adding scheduling to. Without one you still get as far as a booked
   meeting.
 - A Cronofy developer account, an application and a Sandbox. You don't need them before you start,
