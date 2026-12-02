@@ -18,10 +18,11 @@ machine, and the test app below needs Node too. Run `node --version` in a termin
 In a terminal, anywhere:
 
 ```bash
-claude plugin marketplace add cronofy/claude-plugin && claude plugin install cronofy-setup@cronofy
+claude plugin marketplace add cronofy/claude-plugin
+claude plugin install cronofy-setup@cronofy
 ```
 
-Run this **before** starting Claude Code. If you install from inside a running session you'll need
+That's two commands; run them one after the other, **before** starting Claude Code. If you install from inside a running session you'll need
 to restart it.
 
 > If you see `SSH clone failed, retrying with HTTPS`, that's normal and it continues on its own.
@@ -32,7 +33,9 @@ to restart it.
 Use your own project if you have one with a scheduling-shaped problem. Otherwise clone the fake ATS:
 
 ```bash
-git clone https://github.com/cronofy/brightpath-ats && cd brightpath-ats && npm install
+git clone https://github.com/cronofy/brightpath-ats
+cd brightpath-ats
+npm install
 ```
 
 It's a small applicant tracking system with candidates, interview stages and panels. Realistic

@@ -10,8 +10,12 @@ whichever piece you want next.
 ## Install
 
 ```bash
-claude plugin marketplace add cronofy/claude-plugin && claude plugin install cronofy-setup@cronofy
+claude plugin marketplace add cronofy/claude-plugin
+claude plugin install cronofy-setup@cronofy
 ```
+
+Run them one after the other. They're on separate lines rather than joined with `&&` because
+Windows PowerShell rejects `&&`.
 
 Then open Claude Code in your project and say what you want:
 
@@ -28,11 +32,16 @@ means restarting it before the plugin loads.
 ### Updating
 
 Installing again doesn't pick up a new version on its own, because Claude Code keeps serving its
-cached copy. Clear the cache in the same step:
+cached copy. Clear the cache in between:
 
 ```bash
-claude plugin marketplace update cronofy && rm -rf ~/.claude/plugins/cache/cronofy && claude plugin install cronofy-setup@cronofy
+claude plugin marketplace update cronofy
+rm -rf ~/.claude/plugins/cache/cronofy
+claude plugin install cronofy-setup@cronofy
 ```
+
+On Windows, instead of the middle line, delete the folder `.claude\plugins\cache\cronofy` inside your
+user folder.
 
 ## What it does
 
